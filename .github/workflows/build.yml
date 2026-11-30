@@ -1,5 +1,6 @@
 # Tests, builds the library for x64 and ARM64 and the C# implementation, and uploads them (zip and
 # NuGet packages) as workflow artifacts. Nothing is published (no NuGet push, no release).
+# test-arm64 runs the same tests on an ARM64 Windows runner.
 name: build
 
 on:
@@ -41,7 +42,7 @@ jobs:
           cargo run -p golden-dump -- --check
 
       - name: Test the C# implementation
-        run: dotnet test dotnet/A2ui.WinUI.Managed.Tests -nologo -p:Platform=x64
+        run: dotnet test dotnet/A2ui.WinUI.Managed.Tests -nologo
 
       - name: Library and NuGet package (x64, ARM64)
         shell: pwsh
@@ -68,3 +69,32 @@ jobs:
           name: A2ui.WinUI.Managed.${{ steps.version.outputs.value }}.nupkg
           path: target/nuget/A2ui.WinUI.Managed.${{ steps.version.outputs.value }}.nupkg
           compression-level: 0
+
+  test-arm64:
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Architecture
+        shell: pwsh
+        run: |
+          rustc -vV
+          dotnet --info | Select-String 'RID|Architecture'
+
+      - name: Test
+        run: |
+          cargo test -p a2ui-core
+          cargo test -p a2ui-winui --lib
+          cargo run -p golden-dump -- --check
+
+      - name: Test the C# implementation
+        run: dotnet test dotnet/A2ui.WinUI.Managed.Tests -nologo
