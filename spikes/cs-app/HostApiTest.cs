@@ -35,7 +35,19 @@ namespace CsApp
                 threw = true;
             }
             await Task.Delay(500);
-            report($"host-api: ProcessMessage threw {threw}; handlers after a failing one: messages {after}, surfaces created {created}");
+            // A custom component's args before the host set an element: Element is null (IDL).
+            var custom = new Renderer();
+            var before = "not requested";
+            custom.AddCatalog("{\"catalogId\":\"acme\",\"components\":{\"Gauge\":{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"number\"}}}}}");
+            custom.ComponentRequested += (s, args) =>
+            {
+                try { before = args.Element == null ? "null" : "an element"; }
+                catch (Exception e) { before = e.GetType().Name; }
+            };
+            custom.ProcessMessage("{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"g\",\"catalogId\":\"acme\"}}");
+            custom.ProcessMessage("{\"version\":\"1.0\",\"updateComponents\":{\"surfaceId\":\"g\",\"components\":[{\"id\":\"root\",\"component\":\"Gauge\",\"value\":3}]}}");
+            await Task.Delay(300);
+            report($"host-api: ProcessMessage threw {threw}; handlers after a failing one: messages {after}, surfaces created {created}; custom Element before set: {before}");
 #if A2UI_MANAGED
             var viewed = new Renderer();
             DropViews(viewed, 20);

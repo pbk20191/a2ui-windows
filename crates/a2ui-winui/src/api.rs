@@ -253,8 +253,12 @@ impl IComponentRequestedEventArgs_Impl for ComponentRequestedEventArgsImpl_Impl 
     }
 
     fn Element(&self) -> Result<UIElement> {
-        // The type name the presenter shows otherwise is a string, not an element.
-        self.container()?.Content()?.cast()
+        // Until the host sets one, the presenter shows the type name (a string): no element, so
+        // null (an empty error is a null result), not a failed cast.
+        match self.container()?.Content() {
+            Ok(content) => content.cast().map_err(|_| windows_core::Error::empty()),
+            Err(_) => Err(windows_core::Error::empty()),
+        }
     }
 
     fn SetElement(&self, value: Ref<UIElement>) -> Result<()> {
