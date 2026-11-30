@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Builds the app with the Rust package (build.cmd, target\cs-app) and with the C# implementation
-  (A2uiImpl=managed, target\cs-app-managed), runs --gc, --media, --threads and --examples with each, and
+  (A2uiImpl=managed, target\cs-app-managed), runs --gc, --media, --threads, --host-api and --examples with each, and
   diffs their [app] result lines. --tracker-experiment probes the Rust renderer's own tracker
   interface and runs for the Rust build only; --bench timings are printed, not compared.
 #>
@@ -25,10 +25,10 @@ function Invoke-Mode([string]$exe, [string[]]$arguments) {
     $deadline = (Get-Date).AddSeconds($Timeout)
     while ((Get-Date) -lt $deadline -and -not $p.HasExited) {
         Start-Sleep -Milliseconds 500
-        if ((Test-Path $trace) -and (Select-String -Path $trace -Pattern '(peak while playing|cycles collected|examples done|threads:|failed:)' -Quiet)) { break }
+        if ((Test-Path $trace) -and (Select-String -Path $trace -Pattern '(peak while playing|cycles collected|examples done|threads:|host-api:|failed:)' -Quiet)) { break }
     }
     if (-not $p.HasExited) { $p.Kill() }
-    $lines = if (Test-Path $trace) { Get-Content $trace | Where-Object { $_ -match '^\[app\] (cycles|peak|threads|.*\.json:|failed)' } } else { @("no output (exit $($p.ExitCode))") }
+    $lines = if (Test-Path $trace) { Get-Content $trace | Where-Object { $_ -match '^\[app\] (cycles|peak|threads|host-api|.*\.json:|failed)' } } else { @("no output (exit $($p.ExitCode))") }
     Remove-Item $trace -ErrorAction SilentlyContinue
     $lines
 }
@@ -36,7 +36,7 @@ $native = Join-Path $root 'target\cs-app\CsApp.exe'
 $managed = Join-Path $root 'target\cs-app-managed\CsApp.exe'
 $examples = Join-Path $root 'spec\a2ui-1.0\examples'
 $failed = 0
-foreach ($mode in @(@('--gc'), @('--media'), @('--threads'), @('--examples', $examples))) {
+foreach ($mode in @(@('--gc'), @('--media'), @('--threads'), @('--host-api'), @('--examples', $examples))) {
     $a = Invoke-Mode $native $mode
     $b = Invoke-Mode $managed $mode
     $diff = Compare-Object $a $b

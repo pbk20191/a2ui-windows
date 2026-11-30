@@ -70,10 +70,20 @@ public sealed partial class SurfaceView : ContentControl
             subscribed = renderer;
             if (renderer is not null)
             {
+                // Once the view is collected, the first event that finds it gone removes all three.
                 var self = new WeakReference<SurfaceView>(this);
-                created = (r, s) => { if (self.TryGetTarget(out var v)) v.OnCreated(r, s); };
-                deleted = (r, s) => { if (self.TryGetTarget(out var v)) v.OnDeleted(r, s); };
-                client = (r, a) => { if (self.TryGetTarget(out var v)) v.OnClientMessage(r, a); };
+                TypedEventHandler<Renderer, Surface>? c = null, d = null;
+                TypedEventHandler<Renderer, ClientMessageEventArgs>? m = null;
+                void Unsubscribe(Renderer r)
+                {
+                    r.SurfaceCreated -= c;
+                    r.SurfaceDeleted -= d;
+                    r.ClientMessage -= m;
+                }
+                c = (r, s) => { if (self.TryGetTarget(out var v)) v.OnCreated(r, s); else Unsubscribe(r); };
+                d = (r, s) => { if (self.TryGetTarget(out var v)) v.OnDeleted(r, s); else Unsubscribe(r); };
+                m = (r, a) => { if (self.TryGetTarget(out var v)) v.OnClientMessage(r, a); else Unsubscribe(r); };
+                (created, deleted, client) = (c, d, m);
                 renderer.SurfaceCreated += created;
                 renderer.SurfaceDeleted += deleted;
                 renderer.ClientMessage += client;

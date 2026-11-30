@@ -64,6 +64,12 @@ namespace CsApp
                     .ContinueWith(t => Trace("failed: " + t.Exception), TaskContinuationOptions.OnlyOnFaulted);
                 return;
             }
+            if (Environment.GetCommandLineArgs().Contains("--host-api"))
+            {
+                _ = HostApiTest.Run(line => { status.Text = line; Trace(line); })
+                    .ContinueWith(t => Trace("failed: " + t.Exception), TaskContinuationOptions.OnlyOnFaulted);
+                return;
+            }
             if (Environment.GetCommandLineArgs().Contains("--threads"))
             {
                 _ = ThreadsTest.Run(line => { status.Text = line; Trace(line); })

@@ -204,8 +204,17 @@ public sealed class Renderer : IDisposable
             Run(waiting.Dequeue());
     }
 
+    /// <summary>Raises what a run produced. A host handler that throws is ignored, as with the Rust
+    /// package: there the projection's handler fails with an HRESULT the renderer does not act on,
+    /// so the other events of the run are raised and nothing leaves ProcessMessage. (As there, a
+    /// throwing handler ends that event's invocation list.)</summary>
     void Raise(List<Pending> pending, string dataModel)
     {
+        static void Safely(Action raise)
+        {
+            try { raise(); }
+            catch (Exception) { }
+        }
         foreach (var item in pending)
         {
             switch (item)
@@ -213,18 +222,19 @@ public sealed class Renderer : IDisposable
                 case Pending.SurfaceCreatedP created:
                 {
                     var surface = new Surface(this, created.Id);
-                    SurfaceCreated?.Invoke(this, surface);
+                    Safely(() => SurfaceCreated?.Invoke(this, surface));
                     // A host that showed the surface keeps its renderer alive from now on.
                     With(s => { s.Views.GetValueOrDefault(created.Id)?.HoldIfShown(); return 0; });
                     break;
                 }
                 case Pending.SurfaceDeletedP deleted:
-                    SurfaceDeleted?.Invoke(this, new Surface(this, deleted.Id));
+                    Safely(() => SurfaceDeleted?.Invoke(this, new Surface(this, deleted.Id)));
                     break;
                 case Pending.Client client:
                 {
                     var surfaceId = Protocol.OutboundSurfaceId(client.Json) ?? "";
-                    ClientMessage?.Invoke(this, new ClientMessageEventArgs(client.Json, surfaceId, dataModel));
+                    var args = new ClientMessageEventArgs(client.Json, surfaceId, dataModel);
+                    Safely(() => ClientMessage?.Invoke(this, args));
                     break;
                 }
                 case Pending.OpenUrl open when Functions.UrlAllowed(open.Url):
@@ -232,8 +242,11 @@ public sealed class Renderer : IDisposable
                         _ = Windows.System.Launcher.LaunchUriAsync(uri);
                     break;
                 case Pending.Component component:
-                    ComponentRequested?.Invoke(this, new ComponentRequestedEventArgs(component.Request));
+                {
+                    var args = new ComponentRequestedEventArgs(component.Request);
+                    Safely(() => ComponentRequested?.Invoke(this, args));
                     break;
+                }
             }
         }
     }
