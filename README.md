@@ -60,7 +60,8 @@ updates.
   the spec examples and the Rust core's outputs (`testdata/golden`, `cargo run -p golden-dump`);
   `spikes\cs-app\compare.ps1` runs the same C# app on both packages and compares the results.
 - `A2ui.WinUI` (this library): NativeAOT apps link the static library; JIT apps use the DLL, or
-  a2ui compiled to IL (`crates/a2ui-winui-il`, `dotnet/A2ui.WinUI.Interop`, experimental). See
+  a2ui compiled to IL (`crates/a2ui-winui-il`, `dotnet/A2ui.WinUI.Interop`: a frozen experiment,
+  not a package). See
   "Deployment › .NET hosts" in `docs/design.md`.
 
 ```text

@@ -593,6 +593,16 @@ puts the DLL in the output folder, not in a package layout).
   managed code may not answer. `crates/a2ui-implement` (windows-implement 0.100.0, vendored) adds
   this under `cfg(target_env = "dotnet")`; native builds are unchanged. See
   `docs/superpowers/specs/2026-11-30-dotnet-il-identity-design.md`.
+- **The IL build is a frozen experiment**, not a shipped package: .NET apps use
+  `A2ui.WinUI.Managed` or the native library. What it showed (`.github/workflows/il.yml`):
+  - one `a2ui_winui_il.dll` (any CPU, reproducible) runs in x64 and in ARM64 processes with the
+    same results (`spikes/cs-app-il/run-modes.ps1`: `--gc` and an example);
+  - it is 15 MB (the C# implementation is 0.4 MB): it carries Rust's std and every dependency, and
+    4 MB of it is names;
+  - trimming (`PublishTrimmed`, `TrimMode=full`) removes 6% of it and the trimmed app ends with a
+    fatal runtime error, so an app that trims has to leave this assembly out of trimming (not
+    verified to be enough). NativeAOT was not tried.
+  Size and trimming are for the backend (`rustc_codegen_clr`) to improve; `il.yml` pins its commit.
 
 ## 8. Repository layout
 
