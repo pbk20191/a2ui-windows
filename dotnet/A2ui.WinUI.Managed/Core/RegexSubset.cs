@@ -541,7 +541,7 @@ public static class RegexSubset
                 case '{' or '}' or ']' or '*' or '+' or '?':
                     throw new SyntaxError();
                 default:
-                    return Node.Set(Normalize([(cp, cp)]));
+                    return Node.Set(Normalize(new[] { (cp, cp) }));
             }
         }
 
