@@ -6,10 +6,12 @@
     A2ui.WinUI.dll sits beside the exe with no manifest entries (CsWinRT activates a class it finds
     unregistered from the DLL named after its namespace). Unpackaged and self-contained.
     Build with build.cmd; packages are restored from local folders only (see RestoreSources).
+    A2uiImpl=managed builds the same app against the C# implementation (dotnet/A2ui.WinUI.Managed)
+    instead, into target\cs-app-managed.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>CsApp</RootNamespace>
     <Platforms>x64</Platforms>
@@ -22,7 +24,9 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <Root>$(MSBuildThisFileDirectory)..\..\</Root>
     <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
-    <OutputPath>$(Root)target\cs-app\</OutputPath>
+    <OutputPath Condition="'$(A2uiImpl)' == 'native'">$(Root)target\cs-app\</OutputPath>
+    <OutputPath Condition="'$(A2uiImpl)' == 'managed'">$(Root)target\cs-app-managed\</OutputPath>
+    <DefineConstants Condition="'$(A2uiImpl)' == 'managed'">$(DefineConstants);A2UI_MANAGED</DefineConstants>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
@@ -30,8 +34,13 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
     <!-- The runtime payload for self-contained deployment. -->
     <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(A2uiImpl)' == 'native'">
     <!-- The projection generator, matching the WinRT.Runtime of the Windows SDK reference. -->
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
     <PackageReference Include="A2ui.WinUI" Version="0.1.0-preview.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(A2uiImpl)' == 'managed'">
+    <ProjectReference Include="$(Root)dotnet\A2ui.WinUI.Managed\A2ui.WinUI.Managed.csproj" />
   </ItemGroup>
 </Project>

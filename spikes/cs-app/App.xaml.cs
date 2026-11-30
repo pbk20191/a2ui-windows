@@ -56,6 +56,14 @@ namespace CsApp
                     .ContinueWith(t => Trace("failed: " + t.Exception), TaskContinuationOptions.OnlyOnFaulted);
                 return;
             }
+            var commandLine = Environment.GetCommandLineArgs();
+            var examples = Array.IndexOf(commandLine, "--examples");
+            if (examples >= 0 && examples + 1 < commandLine.Length)
+            {
+                _ = ExamplesTest.Run(page, commandLine[examples + 1], Trace)
+                    .ContinueWith(t => Trace("failed: " + t.Exception), TaskContinuationOptions.OnlyOnFaulted);
+                return;
+            }
             if (Environment.GetCommandLineArgs().Contains("--gc"))
             {
                 _ = CollectionTest(page, status).ContinueWith(t => Trace("failed: " + t.Exception), TaskContinuationOptions.OnlyOnFaulted);
