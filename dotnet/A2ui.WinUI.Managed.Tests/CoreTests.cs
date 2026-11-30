@@ -141,7 +141,7 @@ public class CoreTests
         // and writes floats with ryu.
         foreach (var (input, written) in new[]
         {
-            ("1", "1"), ("1.0", "1.0"), ("1.50", "1.5"), ("-0.0", "-0.0"), ("1e21", "1e21"), ("1E5", "100000.0"),
+            ("1", "1"), ("1.0", "1.0"), ("1.50", "1.5"), ("-0.0", "-0.0"), ("-0", "-0.0"), ("1e21", "1e21"), ("1E5", "100000.0"),
             ("9007199254740993", "9007199254740993"), ("18446744073709551615", "18446744073709551615"),
             ("18446744073709551616", "1.8446744073709552e19"), ("0.000001", "1e-6"), ("0.0001", "0.0001"),
             ("123456789012345680000", "1.2345678901234568e20"),
@@ -149,10 +149,34 @@ public class CoreTests
         {
             Assert.Equal(written, Json.Write(Json.Parse(input)));
         }
+        // Values a host writes (ComponentRequestedEventArgs.Write, AddCatalog) are read the same way.
+        Assert.True(Json.TryParse("100000000000000000000000", out var huge));
+        Assert.Equal("1e23", Json.Write(huge));
         Assert.True(Json.IsInteger(Json.Parse("1")));
         Assert.False(Json.IsInteger(Json.Parse("1.0")));
         Assert.False(Json.Equal(Json.Parse("1"), Json.Parse("1.0")));
         Assert.Equal("1", Eval.Display(Json.Parse("1.0")));
+    }
+
+    [Fact]
+    public void Hostile_text_is_answered_not_thrown()
+    {
+        // A raw lone surrogate (a .NET string can hold one): read as U+FFFD, as Rust reads the HSTRING.
+        var lone = "{\"version\":\"1.0\",\"updateDataModel\":{\"surfaceId\":\"s\",\"path\":\"/t\",\"value\":\"a" + (char)0xD800 + "b\"}}";
+        var message = Assert.IsType<UpdateDataModel>(Protocol.Parse(lone));
+        Assert.Equal("a\uFFFDb", Json.AsString(message.Value));
+        // Malformed JSON of any kind is a ProtocolException with a VALIDATION_FAILED envelope.
+        foreach (var text in new[]
+        {
+            "{\"version\":\"1.0\",\"updateDataModel\":{\"surfaceId\":\"s\",\"value\":1e400}}",
+            "{\"version\":\"1.0\",\"updateDataModel\":{\"surfaceId\":\"s\",\"value\":\"\\ud800\"}}",
+            "{\"version\":\"1.0\",\"updateDataModel\":{\"surfaceId\":\"s\",\"value\":{\"\\udc00\":1}}}",
+            "",
+        })
+        {
+            var e = Assert.Throws<ProtocolException>(() => Protocol.Parse(text));
+            Assert.Contains("VALIDATION_FAILED", e.Envelope);
+        }
     }
 
     [Fact]

@@ -283,7 +283,27 @@ internal sealed class RendererState(Renderer renderer)
     /// <summary>Events of work done inside XAML's layout, raised once the layout is done.</summary>
     public List<Pending> Postponed = new();
 
-    public List<Pending> Apply(ServerMessage message) => Handle(Document.Apply(message));
+    /// <summary>Applies one message. An exception (a bug, or input the core missed) is reported to
+    /// the agent as <c>RENDER_ERROR</c> instead of leaving a dispatcher callback and ending the app.</summary>
+    public List<Pending> Apply(ServerMessage message)
+    {
+        try
+        {
+            return Handle(Document.Apply(message));
+        }
+        catch (Exception e)
+        {
+            var surfaceId = message switch
+            {
+                CreateSurface m => m.SurfaceId,
+                UpdateComponents m => m.SurfaceId,
+                UpdateDataModel m => m.SurfaceId,
+                DeleteSurface m => m.SurfaceId,
+                _ => null,
+            };
+            return [new Pending.Client(Document.Error("RENDER_ERROR", e.Message, surfaceId))];
+        }
+    }
 
     List<Pending> Handle(Outcome outcome)
     {

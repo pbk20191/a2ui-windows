@@ -19,7 +19,74 @@ public static class Json
     /// <summary>Parses JSON text; throws <see cref="JsonException"/> when it is not valid JSON.
     /// Numbers are normalized the way serde_json reads them: integers within 64 bits stay
     /// integers, everything else becomes a float written as serde_json writes it.</summary>
-    public static JsonNode? Parse(string text) => Normalize(JsonNode.Parse(text));
+    /// <remarks>Total, like serde_json: any malformed input is a <see cref="JsonException"/> (numbers out
+    /// of range, lone surrogate escapes in strings or keys, nesting beyond 127 levels). Raw lone
+    /// surrogates in <paramref name="text"/> read as U+FFFD, as the Rust renderer reads an HSTRING.</remarks>
+    public static JsonNode? Parse(string text) => Parse(text, 127);
+
+    /// <summary><see cref="Parse(string)"/> with another nesting limit (test fixtures that embed messages).</summary>
+    public static JsonNode? Parse(string text, int maxDepth)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(ReplaceLoneSurrogates(text), new JsonDocumentOptions { MaxDepth = maxDepth });
+            return Normalize(Build(document.RootElement));
+        }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException or FormatException)
+        {
+            throw new JsonException(e.Message, e);
+        }
+    }
+
+    /// <summary>A node tree from a parsed document. A key that appears twice keeps its first
+    /// position and its last value, as serde_json's map does.</summary>
+    static JsonNode? Build(JsonElement element)
+    {
+        switch (element.ValueKind)
+        {
+            case JsonValueKind.Object:
+                var o = new JsonObject();
+                foreach (var p in element.EnumerateObject())
+                    o[p.Name] = Build(p.Value);
+                return o;
+            case JsonValueKind.Array:
+                var a = new JsonArray();
+                foreach (var item in element.EnumerateArray())
+                    a.Add(Build(item));
+                return a;
+            case JsonValueKind.String:
+                return JsonValue.Create(element.GetString()!);
+            case JsonValueKind.Number:
+                return JsonNode.Parse(element.GetRawText());
+            case JsonValueKind.True:
+                return JsonValue.Create(true);
+            case JsonValueKind.False:
+                return JsonValue.Create(false);
+            default:
+                return null;
+        }
+    }
+
+    static string ReplaceLoneSurrogates(string text)
+    {
+        StringBuilder? sb = null;
+        for (int i = 0; i < text.Length; i++)
+        {
+            var c = text[i];
+            bool lone = char.IsHighSurrogate(c) ? !(i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
+                : char.IsLowSurrogate(c) && !(i > 0 && char.IsHighSurrogate(text[i - 1]));
+            if (lone)
+            {
+                sb ??= new StringBuilder(text, 0, i, text.Length);
+                sb.Append('�');
+            }
+            else
+            {
+                sb?.Append(c);
+            }
+        }
+        return sb?.ToString() ?? text;
+    }
 
     static JsonNode? Normalize(JsonNode? node)
     {
@@ -48,15 +115,24 @@ public static class Json
                 var text = v.ToJsonString();
                 if (text.AsSpan().IndexOfAny('.', 'e', 'E') < 0)
                 {
+                    // serde_json reads "-0" as the float -0.0.
+                    if (text.StartsWith('-') && text.AsSpan(1).IndexOfAnyExcept('0') < 0)
+                        return JsonNode.Parse("-0.0");
                     if (long.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var l))
                         return text == l.ToString(CultureInfo.InvariantCulture) ? v : JsonValue.Create(l);
                     if (ulong.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var u))
                         return text == u.ToString(CultureInfo.InvariantCulture) ? v : JsonValue.Create(u);
                 }
                 var d = double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
+                if (!double.IsFinite(d))
+                    throw new JsonException($"number out of range: {text}");
                 var canonical = FormatFloat(d);
                 return canonical == text ? v : JsonNode.Parse(canonical);
             }
+            case JsonValue v when v.GetValueKind() == JsonValueKind.String:
+                // Unescaped now, so a lone surrogate escape fails here and not on first use.
+                _ = v.GetValue<string>();
+                return v;
             default:
                 return node;
         }
@@ -67,7 +143,7 @@ public static class Json
     {
         try
         {
-            node = JsonNode.Parse(text);
+            node = Parse(text);
             return true;
         }
         catch (JsonException)

@@ -18,11 +18,10 @@ public class GoldenTests
     [MemberData(nameof(Files))]
     public void Core_matches_rust_golden(string name)
     {
-        var golden = (JsonObject)Json.Parse(File.ReadAllText(Fixtures.Path("testdata", "golden", name)))!;
-        var input = Fixtures.Path("spec", "a2ui-1.0", "examples", name);
-        if (!File.Exists(input))
-            input = Fixtures.Path("tools", "a2ui-player", "samples", name);
-        var example = Json.Parse(File.ReadAllText(input))!;
+        var golden = (JsonObject)Json.Parse(File.ReadAllText(Fixtures.Path("testdata", "golden", name)), 1024)!;
+        var input = new[] { Fixtures.Path("spec", "a2ui-1.0", "examples", name), Fixtures.Path("tools", "a2ui-player", "samples", name), Fixtures.Path("testdata", "hostile", name) }
+            .First(File.Exists);
+        var example = Json.Parse(File.ReadAllText(input), 1024)!;
         foreach (var mode in new[] { "normal", "strict" })
         {
             var actual = Run(example, mode == "strict");
@@ -50,16 +49,17 @@ public class GoldenTests
                 catalogs.Add(Json.Bool(ok));
             }
         }
+        // rawMessages: message text as the agent sent it (malformed or hostile input included).
+        var texts = example["rawMessages"] is JsonArray raw
+            ? raw.Select(r => Json.AsString(r)!).ToList()
+            : (example["messages"] as JsonArray ?? new JsonArray()).Select(Json.Write).ToList();
         var messages = new JsonArray();
-        if (example["messages"] is JsonArray ms)
+        foreach (var text in texts)
         {
-            foreach (var message in ms)
-            {
-                List<string> sent;
-                try { sent = document.ApplyJson(Json.Write(message)).Outbound; }
-                catch (ProtocolException e) { sent = [e.Envelope]; }
-                messages.Add(Envelopes(sent));
-            }
+            List<string> sent;
+            try { sent = document.ApplyJson(text).Outbound; }
+            catch (ProtocolException e) { sent = [e.Envelope]; }
+            messages.Add(Envelopes(sent));
         }
         var interactions = new JsonArray();
         foreach (var surfaceId in document.SurfaceIds.ToList())

@@ -1,5 +1,5 @@
 //! Golden files for the C# implementation (`dotnet/A2ui.WinUI.Managed`): for every spec example
-//! and player sample, what the Rust core sends to the agent and keeps, in normal and strict mode,
+//! and player sample (and the hostile inputs of `testdata/hostile`), what the Rust core sends to the agent and keeps, in normal and strict mode,
 //! after each message and after a fixed script of user interactions. The C# tests run the same
 //! script (`GoldenTests.cs`) and compare JSON values.
 //!
@@ -22,7 +22,7 @@ fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let out = root.join("testdata/golden");
     let mut inputs: Vec<PathBuf> = Vec::new();
-    for dir in ["spec/a2ui-1.0/examples", "tools/a2ui-player/samples"] {
+    for dir in ["spec/a2ui-1.0/examples", "tools/a2ui-player/samples", "testdata/hostile"] {
         let mut files: Vec<PathBuf> = std::fs::read_dir(root.join(dir)).unwrap().map(|e| e.unwrap().path()).collect();
         files.sort();
         inputs.extend(files.into_iter().filter(|p| p.extension().is_some_and(|e| e == "json")));
@@ -35,8 +35,10 @@ fn main() {
         let path = out.join(&name);
         let text = serde_json::to_string_pretty(&golden).unwrap() + "\n";
         if check {
-            let current: Option<Value> = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok());
-            if current.as_ref() != Some(&golden) {
+            // Compared as text (line endings aside): the hostile inputs nest deeper than serde_json
+            // reads back by default.
+            let current = std::fs::read_to_string(&path).ok().map(|t| t.replace("\r\n", "\n"));
+            if current.as_deref() != Some(text.as_str()) {
                 stale.push(name);
             }
         } else {
@@ -64,9 +66,14 @@ fn run(example: &Value, strict: bool) -> Value {
     for catalog in example.get("catalogs").and_then(Value::as_array).into_iter().flatten() {
         catalogs.push(Value::Bool(document.add_catalog(catalog.clone()).is_ok()));
     }
+    // `rawMessages`: message text as the agent sent it (malformed or hostile input included).
+    let texts: Vec<String> = match example.get("rawMessages").and_then(Value::as_array) {
+        Some(raw) => raw.iter().filter_map(Value::as_str).map(str::to_string).collect(),
+        None => example.get("messages").and_then(Value::as_array).into_iter().flatten().map(|m| m.to_string()).collect(),
+    };
     let mut messages = Vec::new();
-    for message in example.get("messages").and_then(Value::as_array).into_iter().flatten() {
-        let sent = match document.apply_json(&message.to_string()) {
+    for text in &texts {
+        let sent = match document.apply_json(text) {
             Ok(outcome) => outcome.outbound,
             Err(e) => vec![e.envelope],
         };

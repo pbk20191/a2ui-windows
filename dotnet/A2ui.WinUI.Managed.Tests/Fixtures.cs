@@ -31,11 +31,17 @@ internal static class Fixtures
         return Json.Equal(expect, actual);
     }
 
-    /// <summary>Value equality for parity checks: numbers by value (1 equals 1.0), objects as maps.</summary>
+    /// <summary>Value equality for parity checks: objects as maps, numbers by value, integer-ness
+    /// and sign (1 is not 1.0, -0.0 is not 0.0), as serde_json values compare.</summary>
     public static bool ValueEquals(JsonNode? a, JsonNode? b)
     {
         if (Json.IsNumber(a) && Json.IsNumber(b))
-            return Json.AsDouble(a) == Json.AsDouble(b);
+        {
+            if (Json.IsInteger(a) != Json.IsInteger(b))
+                return false;
+            var (x, y) = (Json.AsDouble(a)!.Value, Json.AsDouble(b)!.Value);
+            return x == y && double.IsNegative(x) == double.IsNegative(y);
+        }
         if (a is JsonObject oa && b is JsonObject ob)
             return oa.Count == ob.Count && oa.All(p => ob.TryGetPropertyValue(p.Key, out var v) && ValueEquals(p.Value, v));
         if (a is JsonArray aa && b is JsonArray ab)

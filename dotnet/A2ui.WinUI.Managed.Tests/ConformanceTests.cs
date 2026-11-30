@@ -158,7 +158,7 @@ public class ConformanceTests
                     try { sent.AddRange(document.ApplyJson(Json.Write(message)).Outbound); }
                     catch (ProtocolException e) { sent.Add(e.Envelope); }
                 }
-                var parsed = sent.Select(Json.Parse).ToList();
+                var parsed = sent.Select(m => Json.Parse(m)).ToList();
                 if (step.ContainsKey("expectError") && c.ContainsKey("steps"))
                 {
                     if (!ErrorMatches(step["expectError"]!, parsed))
@@ -298,7 +298,7 @@ public class ConformanceTests
                 {
                     var action = kind == "action" ? Json.Object(("functionCall", expr)) : Json.Object(("event", expr));
                     if (document.RunAction("main", "c", "", null, action) is ActionEffect.Send send)
-                        sent.AddRange(send.Envelopes.Select(Json.Parse));
+                        sent.AddRange(send.Envelopes.Select(m => Json.Parse(m)));
                 }
                 else
                 {
@@ -318,7 +318,7 @@ public class ConformanceTests
                         body[key] = Json.Clone(respond[key]);
                 }
                 var outcome = document.ApplyJson(Json.Write(Json.Object(("version", Json.String("1.0")), ("agentFunctionResponse", body))));
-                sent.AddRange(outcome.Outbound.Select(Json.Parse));
+                sent.AddRange(outcome.Outbound.Select(m => Json.Parse(m)));
                 reevaluate = true;
             }
             else if (step["updateData"] is JsonObject update)
@@ -362,7 +362,7 @@ public class ConformanceTests
                     bindings[b] = (expr, check, now, true);
                 }
             }
-            sent.AddRange(document.TakeAgentCalls().Select(Json.Parse));
+            sent.AddRange(document.TakeAgentCalls().Select(m => Json.Parse(m)));
             var outbound = new List<JsonNode?>();
             var actions = new List<JsonNode?>();
             foreach (var message in sent.OfType<JsonObject>())

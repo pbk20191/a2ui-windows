@@ -82,8 +82,9 @@ public static class Protocol
         {
             value = Json.Parse(json);
         }
-        catch (System.Text.Json.JsonException e)
+        catch (Exception e) when (e is not ProtocolException)
         {
+            // Json.Parse reports any malformed input as JsonException; anything else is answered too.
             throw ProtocolException.Validation($"invalid JSON: {e.Message}", "", "/");
         }
         return FromValue(value);
