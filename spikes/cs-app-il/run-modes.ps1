@@ -16,7 +16,12 @@ $modes = @(
     @{ Name = 'gc'; Arguments = @('--gc'); Done = 'after 10 more collections' },
     @{ Name = 'default'; Arguments = @($login); Done = 'default:' }
 )
-$all = @()
+function Get-Machine([string]$path) {
+    $stream = [IO.File]::OpenRead($path)
+    try { (New-Object System.Reflection.PortableExecutable.PEReader($stream)).PEHeaders.CoffHeader.Machine } finally { $stream.Dispose() }
+}
+# The app's own architecture (its host executable), and the renderer's (IL: I386 means any CPU).
+$all = @("== machines: CsAppIl.exe $(Get-Machine $exe); a2ui_winui_il.dll $(Get-Machine (Join-Path (Split-Path $exe) 'a2ui_winui_il.dll'))")
 $failed = 0
 foreach ($mode in $modes) {
     $trace = Join-Path ([IO.Path]::GetTempPath()) ("a2ui-il-" + [guid]::NewGuid().ToString('N') + '.txt')
