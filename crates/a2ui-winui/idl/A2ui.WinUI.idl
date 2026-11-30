@@ -1,0 +1,125 @@
+// Public WinRT API of a2ui-winui (MIDL 3). This file is the reviewed source; A2ui.WinUI.winmd is
+// generated from it by `cargo run -p winui-bindgen`, which runs the Windows SDK's midl.exe.
+//
+// MIDL writes each class's members into the metadata (as XAML compilers expect), not only its
+// interfaces. The generated interfaces keep fixed names and GUIDs (interface_name, static_name).
+
+namespace A2ui.WinUI
+{
+    runtimeclass Surface;
+    runtimeclass ClientMessageEventArgs;
+    runtimeclass ComponentRequestedEventArgs;
+
+    // Renders A2UI surfaces. Create on the host's UI thread.
+    [interface_name("A2ui.WinUI.IRenderer", 3bf82147-60ae-4067-943f-462207e40cf7)]
+    runtimeclass Renderer : Windows.Foundation.IClosable
+    {
+        Renderer();
+        // The a2uiRendererCapabilities object: the ids of the catalogs it holds, and the added
+        // catalogs inline (inlineCatalogs) for agents that accept them.
+        String Capabilities { get; };
+        // Strict validation: components with a type, function or property their catalog does
+        // not declare are refused, and the tree a message leaves must be whole (a root, no
+        // missing children, no cycles). Off by default.
+        Boolean Strict;
+        // Adds a catalog (a catalog document; its catalogId names it) for surfaces created from
+        // now on. Fails with E_INVALIDARG when it is not a valid catalog or its id is taken.
+        // Components of types the renderer does not draw itself raise ComponentRequested.
+        void AddCatalog(String json);
+        void ProcessMessage(String json);
+        String GetDataModel(String surfaceId);
+        Surface GetSurface(String surfaceId);
+        event Windows.Foundation.TypedEventHandler<Renderer, Surface> SurfaceCreated;
+        event Windows.Foundation.TypedEventHandler<Renderer, Surface> SurfaceDeleted;
+        event Windows.Foundation.TypedEventHandler<Renderer, ClientMessageEventArgs> ClientMessage;
+        // A component whose type the renderer does not draw (a custom catalog's) appeared or
+        // changed: the host makes or updates its element. Raised on the UI thread after the
+        // renderer has applied the message.
+        event Windows.Foundation.TypedEventHandler<Renderer, ComponentRequestedEventArgs> ComponentRequested;
+    }
+
+    // One A2UI surface.
+    [interface_name("A2ui.WinUI.ISurface", ceca39cb-6c95-4bde-9022-def0cad9b9d5)]
+    runtimeclass Surface
+    {
+        String SurfaceId { get; };
+        Microsoft.UI.Xaml.UIElement Content { get; };
+        void AttachToWindow(UInt64 parentHwnd);
+        void SetBounds(Int32 x, Int32 y, Int32 width, Int32 height);
+        void Detach();
+    }
+
+    // One renderer→agent message for the host to send.
+    [interface_name("A2ui.WinUI.IClientMessageEventArgs", 86a2f294-556e-487e-bcfd-8779164e97f6)]
+    runtimeclass ClientMessageEventArgs
+    {
+        // The A2UI message (action, error, ...).
+        String Json { get; };
+        // The surface it concerns, or "" (a rendererFunctionResponse without one).
+        String SurfaceId { get; };
+        // The a2uiRendererDataModel object to put in the message's transport metadata: the data
+        // models of the surfaces created with sendDataModel, as they are now; "" when there are
+        // none. A host talking to several agents keeps only the surfaces the receiving agent
+        // created.
+        String RendererDataModel { get; };
+    }
+
+    // A component the host draws. The renderer keeps the element the host sets in a container
+    // of its own and places that container in the surface, so the args may be kept to write
+    // values and run actions later (from the element's event handlers).
+    [interface_name("A2ui.WinUI.IComponentRequestedEventArgs", 55a07b8f-09cb-47f8-84f6-6e9500b5f265)]
+    runtimeclass ComponentRequestedEventArgs
+    {
+        String SurfaceId { get; };
+        String ComponentId { get; };
+        // The component's type, and the catalog it resolves to.
+        String Component { get; };
+        String CatalogId { get; };
+        // The component's properties as a JSON object, data bindings and function calls
+        // evaluated (child component ids are left as they are).
+        String Properties { get; };
+        // The element shown for this component, or null when there is none yet; set it to the
+        // element to show.
+        Microsoft.UI.Xaml.UIElement Element;
+        // The element the renderer made for a child component this component names, or null.
+        Microsoft.UI.Xaml.UIElement GetChild(String componentId);
+        // Writes a value (JSON) to the data path that the property (e.g. "value") is bound to.
+        void Write(String property, String json);
+        // Runs the action in the property (e.g. "action"), as a button press would.
+        void Activate(String property);
+    }
+
+    // XAML control that shows one surface of a renderer: <a2ui:SurfaceView
+    // Renderer="{StaticResource Agent}" SurfaceId="main"/>. Empty until the renderer has the
+    // surface, and again after the surface is deleted. Both properties are dependency properties,
+    // so they can be bound. Its ClientMessage event lets a page handle its own surface's actions.
+    [interface_name("A2ui.WinUI.ISurfaceView", 486ae37c-cfbb-4dba-9d2e-2f32ed76614f)]
+    [static_name("A2ui.WinUI.ISurfaceViewStatics", 6f52e882-1c9c-48a7-b392-3815c40b49ba)]
+    runtimeclass SurfaceView : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        SurfaceView();
+        Renderer Renderer;
+        String SurfaceId;
+        // The renderer's ClientMessage events that concern this view's surface.
+        event Windows.Foundation.TypedEventHandler<SurfaceView, ClientMessageEventArgs> ClientMessage;
+        static Microsoft.UI.Xaml.DependencyProperty RendererProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty SurfaceIdProperty { get; };
+    }
+
+    // XAML type information for this library's classes, so markup can name them
+    // (xmlns:a2ui="using:A2ui.WinUI"). A XAML app's generated provider forwards to it the way it
+    // does for any component library; hosts without one add it to their own provider.
+    runtimeclass XamlMetaDataProvider : [default] Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
+    {
+        XamlMetaDataProvider();
+    }
+
+    // Helpers for Win32 hosts.
+    [static_name("A2ui.WinUI.IHostStatics", 11fecffa-8c41-4fc3-9a5e-544cac94c54a)]
+    static runtimeclass Host
+    {
+        // Call for every message in the host's loop; message is a pointer to a MSG.
+        // Returns true when the message was handled and must not be dispatched.
+        static Boolean PreTranslateMessage(UInt64 message);
+    }
+}

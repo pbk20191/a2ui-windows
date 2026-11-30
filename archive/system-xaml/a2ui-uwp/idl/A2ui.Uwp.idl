@@ -1,0 +1,75 @@
+// Public WinRT API of a2ui-uwp (MIDL 3): the same classes as A2ui.Uwp
+// (crates/a2ui-winui/idl), on the system XAML framework (Windows.UI.Xaml). Keep the two files in
+// step; only the namespace, the XAML types and the interface GUIDs differ. A2ui.Uwp.winmd is
+// generated from this file by `cargo run -p winui-bindgen`, which runs the Windows SDK's midl.exe.
+
+namespace A2ui.Uwp
+{
+    runtimeclass Surface;
+    runtimeclass ClientMessageEventArgs;
+
+    // Renders A2UI surfaces. Create on the host's UI thread.
+    [interface_name("A2ui.Uwp.IRenderer", 962f5d85-7e1d-4c96-b660-1d33d5c052d2)]
+    runtimeclass Renderer : Windows.Foundation.IClosable
+    {
+        Renderer();
+        String Capabilities { get; };
+        void ProcessMessage(String json);
+        String GetDataModel(String surfaceId);
+        Surface GetSurface(String surfaceId);
+        event Windows.Foundation.TypedEventHandler<Renderer, Surface> SurfaceCreated;
+        event Windows.Foundation.TypedEventHandler<Renderer, Surface> SurfaceDeleted;
+        event Windows.Foundation.TypedEventHandler<Renderer, ClientMessageEventArgs> ClientMessage;
+    }
+
+    // One A2UI surface.
+    [interface_name("A2ui.Uwp.ISurface", bc8b66ca-371a-4dc0-af5f-8785b37743a5)]
+    runtimeclass Surface
+    {
+        String SurfaceId { get; };
+        Windows.UI.Xaml.UIElement Content { get; };
+        void AttachToWindow(UInt64 parentHwnd);
+        void SetBounds(Int32 x, Int32 y, Int32 width, Int32 height);
+        void Detach();
+    }
+
+    [interface_name("A2ui.Uwp.IClientMessageEventArgs", 5df9f7af-9211-4128-88ef-e7a5f5009d0c)]
+    runtimeclass ClientMessageEventArgs
+    {
+        String Json { get; };
+    }
+
+    // XAML control that shows one surface of a renderer: <a2ui:SurfaceView
+    // Renderer="{StaticResource Agent}" SurfaceId="main"/>. Empty until the renderer has the
+    // surface, and again after the surface is deleted. Both properties are dependency properties,
+    // so they can be bound. Its ClientMessage event lets a page handle its own surface's actions.
+    [interface_name("A2ui.Uwp.ISurfaceView", 45bc4448-bb5f-410f-87ed-35ab0e060cda)]
+    [static_name("A2ui.Uwp.ISurfaceViewStatics", da0530dc-1b77-4eac-929a-c88169cfdc63)]
+    runtimeclass SurfaceView : Windows.UI.Xaml.Controls.ContentControl
+    {
+        SurfaceView();
+        Renderer Renderer;
+        String SurfaceId;
+        // The renderer's ClientMessage events that concern this view's surface.
+        event Windows.Foundation.TypedEventHandler<SurfaceView, ClientMessageEventArgs> ClientMessage;
+        static Windows.UI.Xaml.DependencyProperty RendererProperty { get; };
+        static Windows.UI.Xaml.DependencyProperty SurfaceIdProperty { get; };
+    }
+
+    // XAML type information for this library's classes, so markup can name them
+    // (xmlns:a2ui="using:A2ui.Uwp"). A XAML app's generated provider forwards to it the way it
+    // does for any component library; hosts without one add it to their own provider.
+    runtimeclass XamlMetaDataProvider : [default] Windows.UI.Xaml.Markup.IXamlMetadataProvider
+    {
+        XamlMetaDataProvider();
+    }
+
+    // Helpers for Win32 hosts.
+    [static_name("A2ui.Uwp.IHostStatics", 03209ec5-cecf-4917-a43e-f54899d76471)]
+    static runtimeclass Host
+    {
+        // Call for every message in the host's loop; message is a pointer to a MSG.
+        // Returns true when the message was handled and must not be dispatched.
+        static Boolean PreTranslateMessage(UInt64 message);
+    }
+}

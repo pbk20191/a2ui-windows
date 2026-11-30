@@ -1,0 +1,14 @@
+# The archived system XAML (Windows.UI.Xaml) backend: its own workspace, not built by the main
+# one. See README.md.
+[workspace]
+resolver = "3"
+members = ["a2ui-uwp", "a2ui-uwp-dll", "uwp-bindings", "player", "system-island"]
+# Snapshot of the renderer source (included with #[path], not a package).
+exclude = ["xaml-renderer"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+windows-core = "0.100"

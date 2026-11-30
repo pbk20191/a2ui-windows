@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/*", "spikes/island"]
+# The archived system XAML backend is a workspace of its own.
+exclude = ["archive/system-xaml", "crates/a2ui-winui-il"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+windows-core = "0.100"
+windows-bindgen = "0.100"

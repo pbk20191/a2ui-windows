@@ -1,0 +1,3 @@
+# Build output (restore and intermediates)
+obj/
+bin/

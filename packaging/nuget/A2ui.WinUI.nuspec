@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The A2ui.WinUI NuGet package; tools/pack.ps1 stages its files and fills in $version$. -->
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata minClientVersion="5.0">
+    <id>A2ui.WinUI</id>
+    <version>$version$</version>
+    <title>A2UI renderer for WinUI 3</title>
+    <authors>a2ui-windows</authors>
+    <license type="expression">MIT OR Apache-2.0</license>
+    <readme>README.md</readme>
+    <description>Renders A2UI (agent-to-user interface) v1.0 surfaces with WinUI 3 controls. A WinRT component (A2ui.WinUI.winmd + A2ui.WinUI.dll, native, no .NET) for C++/WinRT and C# (CsWinRT) apps on the Windows App SDK.</description>
+    <tags>a2ui winui winui3 windowsappsdk winrt native agent ui</tags>
+    <dependencies>
+      <group targetFramework="native">
+        <dependency id="Microsoft.WindowsAppSDK.WinUI" version="2.7.0" />
+      </group>
+      <group targetFramework="net6.0-windows10.0.17763.0">
+        <dependency id="Microsoft.WindowsAppSDK.WinUI" version="2.7.0" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

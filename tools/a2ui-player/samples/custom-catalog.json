@@ -1,0 +1,43 @@
+{
+  "catalogs": [
+    {
+      "catalogId": "https://example.com/catalogs/demo/v1",
+      "components": {
+        "Panel": {
+          "type": "object",
+          "properties": {
+            "component": { "const": "Panel" },
+            "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+            "children": { "$ref": "common_types.json#/$defs/ChildList" }
+          },
+          "required": ["component", "children"]
+        },
+        "Gauge": {
+          "type": "object",
+          "allowedParents": ["Panel"],
+          "properties": {
+            "component": { "const": "Gauge" },
+            "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+            "value": { "$ref": "common_types.json#/$defs/DynamicNumber" }
+          },
+          "required": ["component", "value"]
+        }
+      }
+    }
+  ],
+  "messages": [
+    { "version": "1.0", "createSurface": { "surfaceId": "demo", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "dataModel": { "level": 42 } } },
+    { "version": "1.0", "updateComponents": { "surfaceId": "demo", "components": [
+      { "id": "root", "component": "Column", "children": ["title", "panel"] },
+      { "id": "title", "component": "Text", "text": "# Custom catalog" },
+      { "id": "panel", "component": "Panel", "@catalogId": "https://example.com/catalogs/demo/v1", "title": "Tank", "children": ["level", "note"] },
+      { "id": "level", "component": "Gauge", "@catalogId": "https://example.com/catalogs/demo/v1", "label": "Level", "value": { "@path": "/level" } },
+      { "id": "note", "component": "Text", "text": "A basic Text inside a custom Panel" }
+    ] } },
+    { "version": "1.0", "updateDataModel": { "surfaceId": "demo", "path": "/level", "value": 64 } },
+    { "version": "1.0", "updateComponents": { "surfaceId": "demo", "components": [
+      { "id": "title", "component": "Row", "children": ["stray"] },
+      { "id": "stray", "component": "Gauge", "@catalogId": "https://example.com/catalogs/demo/v1", "value": 1 }
+    ] } }
+  ]
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A2ui.WinUI for C++ projects. C++/WinRT projects the library's metadata. The library comes as
+  a DLL (A2uiWinUILinkage=dynamic, the default) or a static library (A2uiWinUILinkage=static).
+
+  dynamic: A2ui.WinUI.dll is copied beside the app. No manifest entries: C++/WinRT activates a
+           class it finds unregistered from the DLL named after its namespace.
+  static:  a2ui_winui.lib is linked into the app, with the system libraries it needs, and
+           A2UI_WINUI_STATIC is defined; the app calls a2ui_winui::use_static_library() from
+           a2ui_winui.h (on the include path either way) to route the classes' activation to it.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <A2uiWinUILinkage Condition="'$(A2uiWinUILinkage)' == ''">dynamic</A2uiWinUILinkage>
+    <A2uiWinUIArch Condition="'$(Platform)' == 'ARM64'">arm64</A2uiWinUIArch>
+    <A2uiWinUIArch Condition="'$(A2uiWinUIArch)' == ''">x64</A2uiWinUIArch>
+    <A2uiWinUIDll>$(MSBuildThisFileDirectory)..\..\runtimes\win-$(A2uiWinUIArch)\native\A2ui.WinUI.dll</A2uiWinUIDll>
+    <A2uiWinUILib>$(MSBuildThisFileDirectory)..\..\lib\native\$(A2uiWinUIArch)\a2ui_winui.lib</A2uiWinUILib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="A2ui.WinUI">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\metadata\A2ui.WinUI.winmd</HintPath>
+      <IsWinMDFile>true</IsWinMDFile>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(A2uiWinUILinkage)' == 'static'">
+    <ClCompile>
+      <PreprocessorDefinitions>A2UI_WINUI_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <!-- The library and what Rust's standard library needs (rustc - -print native-static-libs). -->
+      <AdditionalDependencies>$(A2uiWinUILib);kernel32.lib;ntdll.lib;userenv.lib;ws2_32.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="A2uiWinUICheck" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(A2uiWinUILinkage)' != 'dynamic' and '$(A2uiWinUILinkage)' != 'static'" Text="A2ui.WinUI: A2uiWinUILinkage is '$(A2uiWinUILinkage)'; use dynamic or static." />
+    <Error Condition="'$(A2uiWinUILinkage)' == 'static' and !Exists('$(A2uiWinUILib)')" Text="A2ui.WinUI has no static library for platform '$(Platform)' (x64 and ARM64 are supported)." />
+  </Target>
+  <Target Name="A2uiWinUICopyDll" AfterTargets="Build" Condition="'$(A2uiWinUILinkage)' == 'dynamic'">
+    <Error Condition="!Exists('$(A2uiWinUIDll)')" Text="A2ui.WinUI has no build for platform '$(Platform)' (x64 and ARM64 are supported)." />
+    <Copy SourceFiles="$(A2uiWinUIDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

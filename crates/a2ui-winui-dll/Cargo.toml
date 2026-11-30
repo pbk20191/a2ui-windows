@@ -1,0 +1,20 @@
+[package]
+name = "a2ui-winui-dll"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "a2ui_winui.dll: the renderer as a WinRT component DLL"
+
+[lib]
+# Same file name as before: a2ui_winui.dll (+ a2ui_winui.dll.lib import library).
+name = "a2ui_winui"
+crate-type = ["cdylib"]
+
+[dependencies]
+renderer = { package = "a2ui-winui", path = "../a2ui-winui" }
+windows-core.workspace = true
+winui-bindings = { path = "../winui-bindings" }
+
+[features]
+trace = ["renderer/trace"]

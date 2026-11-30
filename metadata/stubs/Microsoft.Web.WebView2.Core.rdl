@@ -1,0 +1,23 @@
+// Placeholder for the seven Microsoft.Web.WebView2.Core types that Microsoft.UI.Xaml.winmd
+// refers to (the WebView2 control's API). cppwinrt resolves every type reference when it loads
+// metadata, so projecting Microsoft.UI.Xaml needs these names to exist; it does not need their
+// members. The renderer never uses WebView2. Not a usable WebView2 projection: hosts that use
+// WebView2 reference the real Microsoft.Web.WebView2 package instead of this file.
+// Compiled to Microsoft.Web.WebView2.Core.winmd by `cargo run -p winui-bindgen`.
+
+#[winrt]
+mod Microsoft {
+    mod Web {
+        mod WebView2 {
+            mod Core {
+                class CoreWebView2 {}
+                class CoreWebView2ControllerOptions {}
+                class CoreWebView2Environment {}
+                class CoreWebView2NavigationCompletedEventArgs {}
+                class CoreWebView2NavigationStartingEventArgs {}
+                class CoreWebView2ProcessFailedEventArgs {}
+                class CoreWebView2WebMessageReceivedEventArgs {}
+            }
+        }
+    }
+}

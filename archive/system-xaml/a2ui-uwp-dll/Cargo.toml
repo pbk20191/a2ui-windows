@@ -1,0 +1,17 @@
+[package]
+name = "a2ui-uwp-dll"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "a2ui_uwp.dll: the system XAML renderer as a WinRT component DLL"
+
+[lib]
+# a2ui_uwp.dll (+ a2ui_uwp.dll.lib import library).
+name = "a2ui_uwp"
+crate-type = ["cdylib"]
+
+[dependencies]
+renderer = { package = "a2ui-uwp", path = "../a2ui-uwp" }
+windows-core.workspace = true
+uwp-bindings = { path = "../uwp-bindings" }

@@ -1,0 +1,12 @@
+{
+  "description": "Markdown variety and media players. The media URLs are public sample files; playback needs network access.",
+  "messages": [
+    {"version": "1.0", "createSurface": {"surfaceId": "media", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},
+    {"version": "1.0", "updateComponents": {"surfaceId": "media", "components": [
+      {"id": "root", "component": "Column", "children": ["notes", "video", "audio"]},
+      {"id": "notes", "component": "Text", "text": "## Release notes\n\n1. **Faster** startup\n2. Fixed `snake_case_names` in ~~old~~ *new* layouts\n\n> Quoted remark\n\n```\ncargo build --release\n```"},
+      {"id": "video", "component": "Video", "url": "https://download.samplelib.com/mp4/sample-5s.mp4"},
+      {"id": "audio", "component": "AudioPlayer", "url": "https://download.samplelib.com/mp3/sample-3s.mp3", "description": "Sample clip (3 s)"}
+    ]}}
+  ]
+}

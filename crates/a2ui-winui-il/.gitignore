@@ -1,0 +1,3 @@
+# cargo dotnet build output
+/target/
+/.cargo-dotnet-nuget-assets/

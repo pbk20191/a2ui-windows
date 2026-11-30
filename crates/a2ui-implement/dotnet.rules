@@ -1,0 +1,243 @@
+# A2UI DOTNET: the changes a2ui makes to windows-implement (microsoft/windows-rs, MIT OR Apache-2.0).
+# tools/implement-sync applies them, in order, to the windows-implement source in the dependency
+# graph and writes src/. Each FIND must occur exactly once. Blocks:
+#   @@ <file under src/>   then   <<<<  find  ====  replace  >>>>
+
+@@ lib.rs
+<<<<
+mod tests;
+
+====
+mod tests;
+#[cfg(test)]
+mod dotnet_tests; // A2UI DOTNET
+
+>>>>
+
+@@ lib.rs
+<<<<
+/// ```
+#[proc_macro_attribute]
+====
+/// ```
+///
+/// A2UI DOTNET: this is the attribute a2ui writes. It defers to windows-core's own `#[implement]`
+/// for every target except `target_env = "dotnet"`, so native builds use upstream's macro and do not
+/// depend on this copy; compiled to IL, [`implement_dotnet`] (this copy, with the .NET identity)
+/// generates the type instead.
+#[proc_macro_attribute]
+>>>>
+
+@@ lib.rs
+<<<<
+pub fn implement(
+    attributes: proc_macro::TokenStream,
+====
+pub fn implement(
+    attributes: proc_macro::TokenStream,
+    type_tokens: proc_macro::TokenStream,
+) -> proc_macro::TokenStream {
+    let attributes = proc_macro2::TokenStream::from(attributes);
+    let type_tokens = proc_macro2::TokenStream::from(type_tokens);
+    quote! {
+        #[cfg_attr(not(target_env = "dotnet"), ::windows_core::implement(#attributes))]
+        #[cfg_attr(target_env = "dotnet", ::a2ui_implement::implement_dotnet(#attributes))]
+        #type_tokens
+    }
+    .into()
+}
+
+/// windows-implement 0.100.0's `#[implement]` with the A2UI DOTNET hooks; used through
+/// [`implement`] when compiling to IL.
+#[proc_macro_attribute]
+pub fn implement_dotnet(
+    attributes: proc_macro::TokenStream,
+>>>>
+
+@@ gen.rs
+<<<<
+    items.push(gen_impl_compose(inputs));
+    items.extend(gen_impl_from(inputs));
+====
+    items.push(gen_impl_compose(inputs));
+    items.push(gen_impl_has_identity(inputs));
+    items.extend(gen_impl_from(inputs));
+>>>>
+
+@@ gen.rs
+<<<<
+        count: ::windows_core::imp::WeakRefCount,
+    });
+====
+        count: ::windows_core::imp::WeakRefCount,
+        // A2UI DOTNET: the .NET ComWrappers identity of a composed object compiled to IL (null
+        // until `Compose::compose`); see `crate::dotnet_identity` in the consuming crate.
+        #[cfg(target_env = "dotnet")]
+        dotnet_identity: ::core::sync::atomic::AtomicPtr<::core::ffi::c_void>,
+    });
+>>>>
+
+@@ gen.rs
+<<<<
+            fn AddRef(&self) -> u32 {
+                self.count.add_ref()
+====
+            fn AddRef(&self) -> u32 {
+                // A2UI DOTNET: a composed object counts on its .NET identity.
+                #[cfg(target_env = "dotnet")]
+                {
+                    let wrapper = self.dotnet_identity.load(::core::sync::atomic::Ordering::Acquire);
+                    if !wrapper.is_null() {
+                        return unsafe { crate::dotnet_identity::add_ref(wrapper) };
+                    }
+                }
+                self.count.add_ref()
+>>>>
+
+@@ gen.rs
+<<<<
+            unsafe fn Release(self_: *mut Self) -> u32 {
+                let remaining = (*self_).count.release();
+====
+            unsafe fn Release(self_: *mut Self) -> u32 {
+                // A2UI DOTNET: never freed from here once it has a .NET identity; the identity's
+                // finalizer frees it.
+                #[cfg(target_env = "dotnet")]
+                {
+                    let wrapper = (*self_).dotnet_identity.load(::core::sync::atomic::Ordering::Acquire);
+                    if !wrapper.is_null() {
+                        // The wrapper's count can reach 0 while the managed identity waits for its
+                        // finalizer, but the object is not freed then; 0 would tell the caller it is.
+                        return crate::dotnet_identity::release(wrapper).max(1);
+                    }
+                }
+                let remaining = (*self_).count.release();
+>>>>
+
+@@ gen.rs
+<<<<
+            fn is_reference_count_one(&self) -> bool {
+                self.count.is_one()
+====
+            fn is_reference_count_one(&self) -> bool {
+                // A2UI DOTNET: a wrapped object is shared with its .NET identity and XAML, so it is
+                // never the only reference (`ComObject::get_mut` / `take` must refuse it).
+                #[cfg(target_env = "dotnet")]
+                if !self.dotnet_identity.load(::core::sync::atomic::Ordering::Acquire).is_null() {
+                    return false;
+                }
+                self.count.is_one()
+>>>>
+
+@@ gen.rs
+<<<<
+            fn to_object(&self) -> ::windows_core::ComObject<Self::Impl> {
+                self.count.add_ref();
+                unsafe {
+====
+            fn to_object(&self) -> ::windows_core::ComObject<Self::Impl> {
+                // A2UI DOTNET: through `AddRef`, which counts on the .NET identity when there is one.
+                ::windows_core::IUnknownImpl::AddRef(self);
+                unsafe {
+>>>>
+
+@@ gen.rs
+<<<<
+                        as *mut ::core::option::Option<::windows_core::IInspectable>;
+                    (inspectable, &mut *base_ptr)
+====
+                        as *mut ::core::option::Option<::windows_core::IInspectable>;
+                    // A2UI DOTNET: compiled to IL, the outer XAML sees is a .NET ComWrappers
+                    // identity, so XAML may call its IUnknown during a garbage collection. The
+                    // object's own reference (from `into`) is handed to that identity.
+                    #[cfg(target_env = "dotnet")]
+                    let inspectable = {
+                        type Outer = <#original_ident::#generics_idents as ::windows_core::ComObjectInner>::Outer;
+                        let wrapper = crate::dotnet_identity::attach::<Outer>(identity_ptr);
+                        ::core::mem::forget(inspectable);
+                        wrapper
+                    };
+                    (inspectable, &mut *base_ptr)
+>>>>
+
+@@ gen.rs
+<<<<
+                    (inspectable, &mut *base_ptr)
+                }
+            }
+        }
+====
+                    (inspectable, &mut *base_ptr)
+                }
+            }
+        }
+    }
+}
+
+/// A2UI DOTNET: lets `crate::dotnet_identity` reach the object's identity slot.
+fn gen_impl_has_identity(inputs: &ImplementInputs) -> syn::Item {
+    let generics = &inputs.generics;
+    let generics_idents = &inputs.generics_idents;
+    let constraints = &inputs.constraints;
+    let impl_ident = &inputs.impl_ident;
+
+    parse_quote! {
+        #[cfg(target_env = "dotnet")]
+        impl #generics crate::dotnet_identity::HasIdentity for #impl_ident::#generics_idents where #constraints {
+            fn dotnet_identity(&self) -> &::core::sync::atomic::AtomicPtr<::core::ffi::c_void> {
+                &self.dotnet_identity
+            }
+        }
+>>>>
+
+@@ gen.rs
+<<<<
+
+                let interface_ptr: *const ::core::ffi::c_void = 'found: {
+====
+
+                // A2UI DOTNET: a composed object's identity is its .NET wrapper, and its weak
+                // references come from the aggregated XAML base, not the Rust tear-off.
+                #[cfg(target_env = "dotnet")]
+                {
+                    let wrapper = self.dotnet_identity.load(::core::sync::atomic::Ordering::Acquire);
+                    if !wrapper.is_null() {
+                        if iid == <::windows_core::IUnknown as ::windows_core::Interface>::IID
+                            || iid == <::windows_core::IInspectable as ::windows_core::Interface>::IID
+                        {
+                            return crate::dotnet_identity::query(wrapper, &iid, interface);
+                        }
+                        if iid == <::windows_core::imp::IWeakReferenceSource as ::windows_core::Interface>::IID {
+                            if let ::core::option::Option::Some(base) = self.base.as_option() {
+                                return ::windows_core::Interface::query(base, &iid as *const ::windows_core::GUID, interface);
+                            }
+                        }
+                    }
+                }
+
+                let interface_ptr: *const ::core::ffi::c_void = 'found: {
+>>>>
+
+@@ gen.rs
+<<<<
+                *interface = interface_ptr as *mut ::core::ffi::c_void;
+                self.count.add_ref();
+                return ::windows_core::HRESULT(0);
+====
+                *interface = interface_ptr as *mut ::core::ffi::c_void;
+                // A2UI DOTNET: through `AddRef`, which counts on the .NET identity when there is one.
+                ::windows_core::IUnknownImpl::AddRef(self);
+                return ::windows_core::HRESULT(0);
+>>>>
+
+@@ gen.rs
+<<<<
+                this: self,
+            }
+====
+                this: self,
+                // A2UI DOTNET
+                #[cfg(target_env = "dotnet")]
+                dotnet_identity: ::core::sync::atomic::AtomicPtr::new(::core::ptr::null_mut()),
+            }
+>>>>

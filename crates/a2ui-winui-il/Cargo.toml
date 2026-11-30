@@ -1,0 +1,20 @@
+[package]
+name = "a2ui-winui-il"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "a2ui compiled to IL (x86_64-pc-windows-dotnet) for JIT .NET hosts"
+
+[lib]
+name = "a2ui_winui_il"
+crate-type = ["cdylib"]
+
+[dependencies]
+renderer = { package = "a2ui-winui", path = "../a2ui-winui" }
+windows-core = "0.100"
+# Patched to the SDK's copy by cargo-dotnet.
+mycorrhiza = "0.0.0"
+
+# Not a member of the repository's workspace: native builds must never resolve mycorrhiza.
+[workspace]

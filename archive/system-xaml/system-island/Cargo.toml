@@ -1,0 +1,19 @@
+[package]
+name = "spike-system-island"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+description = "Spike: the system XAML (Windows.UI.Xaml) island, which needs no Windows App Runtime"
+
+[dependencies]
+windows-core.workspace = true
+windows-collections = { version = "0.100", features = ["std"] }
+windows-future = "0.100"
+windows-link = "0.100"
+windows-reference = "0.100"
+
+[lints.rust]
+non_snake_case = "allow"
+non_camel_case_types = "allow"
+non_upper_case_globals = "allow"
+dead_code = "allow"

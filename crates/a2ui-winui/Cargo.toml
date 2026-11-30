@@ -1,0 +1,29 @@
+[package]
+name = "a2ui-winui"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+# The static library (a2ui_winui.lib); the DLL is built by crates/a2ui-winui-dll.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+a2ui-core = { path = "../a2ui-core" }
+# windows-implement, vendored: the composed classes get a .NET identity in IL builds.
+a2ui-implement = { path = "../a2ui-implement" }
+winui-bindings = { path = "../winui-bindings" }
+windows-core.workspace = true
+windows-collections = { version = "0.100", features = ["std"] }
+windows-reference = "0.100"
+windows-time = "0.100"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[features]
+# Writes reference tracking and release events to the file named by A2UI_WINUI_TRACE (spikes only).
+trace = []
+
+[lints.rust]
+# `target_env = "dotnet"`: a2ui compiled to IL (x86_64-pc-windows-dotnet, crates/a2ui-winui-il).
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_env, values("dotnet"))'] }

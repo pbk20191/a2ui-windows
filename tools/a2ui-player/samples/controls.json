@@ -1,0 +1,21 @@
+{
+  "description": "Input controls that the spec examples do not cover: radio and checkbox pickers, number field, stepped slider, check box. The summary text echoes the data model.",
+  "messages": [
+    {"version": "1.0", "createSurface": {"surfaceId": "controls", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},
+    {"version": "1.0", "updateComponents": {"surfaceId": "controls", "components": [
+      {"id": "root", "component": "Column", "children": ["size", "toppings", "count", "spice", "gift", "summary", "order"]},
+      {"id": "size", "component": "ChoicePicker", "label": "Size", "variant": "mutuallyExclusive", "value": {"@path": "/size"},
+       "options": [{"label": "Small", "value": "s"}, {"label": "Medium", "value": "m"}, {"label": "Large", "value": "l"}]},
+      {"id": "toppings", "component": "ChoicePicker", "label": "Toppings", "variant": "multipleSelection", "value": {"@path": "/toppings"},
+       "options": [{"label": "Cheese", "value": "cheese"}, {"label": "Olives", "value": "olives"}, {"label": "Basil", "value": "basil"}]},
+      {"id": "count", "component": "TextField", "label": "Quantity", "variant": "number", "value": {"@path": "/count"}},
+      {"id": "spice", "component": "Slider", "label": "Spice level", "min": 0, "max": 5, "steps": 5, "value": {"@path": "/spice"}},
+      {"id": "gift", "component": "CheckBox", "label": "Gift wrap", "value": {"@path": "/gift"}},
+      {"id": "summary", "component": "Text", "text": {"@call": "formatString", "args": {"value": "size=${/size} toppings=${/toppings} count=${/count} spice=${/spice} gift=${/gift}"}}},
+      {"id": "order_label", "component": "Text", "text": "Order"},
+      {"id": "order", "component": "Button", "child": "order_label", "variant": "primary",
+       "action": {"event": {"name": "order", "context": {"size": {"@path": "/size"}, "toppings": {"@path": "/toppings"}, "count": {"@path": "/count"}, "spice": {"@path": "/spice"}, "gift": {"@path": "/gift"}}}}}
+    ]}},
+    {"version": "1.0", "updateDataModel": {"surfaceId": "controls", "value": {"size": ["m"], "toppings": ["cheese"], "count": 2, "spice": 1, "gift": false}}}
+  ]
+}

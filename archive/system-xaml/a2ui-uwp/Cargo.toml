@@ -1,0 +1,19 @@
+[package]
+name = "a2ui-uwp"
+version = "0.0.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The A2UI renderer on the system XAML framework (Windows.UI.Xaml): no Windows App Runtime needed"
+
+[lib]
+# The static library (a2ui_uwp.lib); the DLL is built by crates/a2ui-uwp-dll.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+a2ui-core = { path = "../../../crates/a2ui-core" }
+uwp-bindings = { path = "../uwp-bindings" }
+windows-core.workspace = true
+windows-reference = "0.100"
+windows-time = "0.100"
+serde_json = { version = "1", features = ["preserve_order"] }

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Spike: a C# WinUI 3 app that uses the library the way a C# developer would, through its NuGet
+    package (A2ui.WinUI, built into target\nuget by tools\pack.ps1), with nothing of .NET in the
+    library itself. CsWinRT generates the C# projection of the package's metadata at build time;
+    A2ui.WinUI.dll sits beside the exe with no manifest entries (CsWinRT activates a class it finds
+    unregistered from the DLL named after its namespace). Unpackaged and self-contained.
+    Build with build.cmd; packages are restored from local folders only (see RestoreSources).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>CsApp</RootNamespace>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Root>$(MSBuildThisFileDirectory)..\..\</Root>
+    <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+    <OutputPath>$(Root)target\cs-app\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <!-- The runtime payload for self-contained deployment. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" />
+    <!-- The projection generator, matching the WinRT.Runtime of the Windows SDK reference. -->
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
+    <PackageReference Include="A2ui.WinUI" Version="0.1.0-preview.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,40 @@
+<Window
+    x:Class="XamlApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:a2ui="using:A2ui.WinUI"
+    Title="A2UI in compiled XAML">
+    <ScrollViewer x:Name="Root">
+        <ScrollViewer.Resources>
+            <a2ui:Renderer x:Key="Agent" />
+            <!-- Implicit style: applies to the surfaces' default buttons. -->
+            <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="FontStyle" Value="Italic" />
+            </Style>
+        </ScrollViewer.Resources>
+        <StackPanel Padding="16" Spacing="16">
+            <TextBlock Style="{StaticResource CaptionTextBlockStyle}">
+                <Run Text="Compiled XAML. x:Bind to the first view's SurfaceId:" />
+                <Run Text="{x:Bind LoginView.SurfaceId, Mode=OneWay}" />
+            </TextBlock>
+            <TextBlock x:Name="Status" TextWrapping="Wrap" Text="No action yet." />
+            <a2ui:SurfaceView
+                x:Name="LoginView"
+                Renderer="{StaticResource Agent}"
+                SurfaceId="gallery-login-form"
+                ClientMessage="OnClientMessage" />
+            <!-- A Light area in the (dark) window: the view follows its ancestor's theme. -->
+            <Border
+                RequestedTheme="Light"
+                Padding="16"
+                CornerRadius="8"
+                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                <a2ui:SurfaceView
+                    x:Name="ControlsView"
+                    Renderer="{StaticResource Agent}"
+                    SurfaceId="controls"
+                    ClientMessage="OnClientMessage" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

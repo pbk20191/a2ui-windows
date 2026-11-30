@@ -1,0 +1,11 @@
+[package]
+name = "winui-bindgen"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[dependencies]
+windows-bindgen.workspace = true
+windows-rdl = "0.100"
+windows-metadata = "0.100"
+windows-default = "0.100"

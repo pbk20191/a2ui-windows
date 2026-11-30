@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A2ui.WinUI for .NET projects: CsWinRT generates the C# projection of the library's metadata at
+  build time (the app references Microsoft.Windows.CsWinRT itself: its build files do not flow
+  through a dependency). A2ui.WinUI.dll comes from runtimes/win-<arch>/native. No manifest
+  entries: CsWinRT activates a class it finds unregistered from the DLL named after its namespace.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <CsWinRTIncludes>$(CsWinRTIncludes);A2ui.WinUI</CsWinRTIncludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <CsWinRTInputs Include="$(MSBuildThisFileDirectory)..\..\metadata\A2ui.WinUI.winmd" />
+  </ItemGroup>
+  <!-- Early: a XAML app compiles a first pass before CoreCompile, which fails without the projection. -->
+  <Target Name="A2uiWinUICheckCsWinRT" BeforeTargets="PrepareForBuild" Condition="'$(CsWinRTPath)' == ''">
+    <Warning Text="A2ui.WinUI: reference the Microsoft.Windows.CsWinRT package (2.2.0 or later) so that the C# projection of A2ui.WinUI is generated." />
+  </Target>
+</Project>
