@@ -33,12 +33,13 @@ internal static partial class ThreadPreparation
         return queue;
     }
 
-    /// <summary>A minimal application for hosts that have none, resolving XAML types through the controls' provider.</summary>
+    /// <summary>A minimal application for hosts that have none: XAML type information for the built-in
+    /// controls and this library's classes, so XamlReader.Load markup can name them.</summary>
     sealed partial class HostApplication : Application, IXamlMetadataProvider
     {
         readonly XamlControlsXamlMetaDataProvider provider = new();
-        public IXamlType GetXamlType(Type type) => provider.GetXamlType(type);
-        public IXamlType GetXamlType(string fullName) => provider.GetXamlType(fullName);
+        public IXamlType GetXamlType(Type type) => XamlTypes.Find(type.FullName ?? "") ?? provider.GetXamlType(type);
+        public IXamlType GetXamlType(string fullName) => XamlTypes.Find(fullName) ?? provider.GetXamlType(fullName);
         public XmlnsDefinition[] GetXmlnsDefinitions() => provider.GetXmlnsDefinitions();
     }
 }

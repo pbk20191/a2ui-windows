@@ -135,14 +135,14 @@ public sealed class ComponentRequestedEventArgs
     }
 }
 
-/// <summary>XAML type information for this library's classes, for hosts without a XAML app's generated provider.</summary>
+/// <summary>XAML type information for this library's classes (<c>SurfaceView</c>, <c>Renderer</c>), so
+/// markup can name them (<c>xmlns:a2ui="using:A2ui.WinUI"</c>). A XAML app's generated provider
+/// forwards to it; hosts without one add it to their own provider.</summary>
 public sealed partial class XamlMetaDataProvider : IXamlMetadataProvider
 {
-    readonly Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsXamlMetaDataProvider controls = new();
-
-    public IXamlType GetXamlType(Type type) => controls.GetXamlType(type);
-    public IXamlType GetXamlType(string fullName) => controls.GetXamlType(fullName);
-    public XmlnsDefinition[] GetXmlnsDefinitions() => controls.GetXmlnsDefinitions();
+    public IXamlType GetXamlType(Type type) => XamlTypes.Find(type.FullName ?? "")!;
+    public IXamlType GetXamlType(string fullName) => XamlTypes.Find(fullName)!;
+    public XmlnsDefinition[] GetXmlnsDefinitions() => [];
 }
 
 /// <summary>Helpers for Win32 hosts.</summary>

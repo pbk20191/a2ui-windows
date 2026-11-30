@@ -35,6 +35,8 @@ internal static unsafe class Program
             RegisterClassW(&wc);
             hwnd = CreateWindowExW(0, name, title, WS_OVERLAPPEDWINDOW | WS_VISIBLE, 100, 100, 640, 560, 0, 0, instance, null);
         }
+        if (args.Contains("--xaml"))
+            return XamlCheck(hwnd, file);
         renderer = new Renderer();
         renderer.SurfaceCreated += (s, created) =>
         {
@@ -60,6 +62,64 @@ internal static unsafe class Program
         }
         return 0;
     }
+
+    /// <summary>--xaml: markup loaded at run time names a2ui:Renderer and a2ui:SurfaceView (the
+    /// library's XAML type information); the view shows the surface the renderer creates.</summary>
+    static int XamlCheck(nint hwnd, string file)
+    {
+        // The first renderer prepares the thread (Application, XAML) as for any Win32 host.
+        var first = new Renderer();
+        string line;
+        try
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(file));
+            var root = (Microsoft.UI.Xaml.Controls.Grid)Microsoft.UI.Xaml.Markup.XamlReader.Load(
+                "<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' xmlns:a2ui='using:A2ui.WinUI'>" +
+                "<Grid.Resources><a2ui:Renderer x:Key='Agent'/></Grid.Resources>" +
+                "<a2ui:SurfaceView x:Name='View' Renderer='{StaticResource Agent}' SurfaceId='" + FirstSurface(doc) + "'/></Grid>");
+            var agent = (Renderer)root.Resources["Agent"];
+            var view = (SurfaceView)root.FindName("View");
+            foreach (var message in doc.RootElement.GetProperty("messages").EnumerateArray())
+                agent.ProcessMessage(message.GetRawText());
+            xamlView = view;
+            line = null;
+        }
+        catch (Exception e)
+        {
+            line = "xaml: failed " + e.GetType().Name;
+        }
+        if (line != null)
+        {
+            Write(line);
+            DestroyWindow(hwnd);
+        }
+        else
+        {
+            // Checked once the messages the renderer queued have run.
+            SetTimer(hwnd, 2, 1000, 0);
+        }
+        MSG msg;
+        while (GetMessageW(&msg, 0, 0, 0) > 0)
+        {
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        GC.KeepAlive(first);
+        return 0;
+    }
+
+    static SurfaceView xamlView;
+
+    static void Write(string line)
+    {
+        var trace = Environment.GetEnvironmentVariable("A2UI_WINUI_TRACE");
+        if (trace != null)
+            File.AppendAllText(trace, "[host] " + line + Environment.NewLine);
+        Console.WriteLine(line);
+    }
+
+    static string FirstSurface(JsonDocument doc) =>
+        doc.RootElement.GetProperty("messages")[0].GetProperty("createSurface").GetProperty("surfaceId").GetString();
 
     static void Report()
     {
@@ -90,6 +150,11 @@ internal static unsafe class Program
         {
             case WM_SIZE:
                 surface?.SetBounds(0, 0, (int)(lParam & 0xFFFF), (int)((lParam >> 16) & 0xFFFF));
+                return 0;
+            case WM_TIMER when wParam == 2:
+                KillTimer(hwnd, 2);
+                Write($"xaml: loaded True; view shows surface {xamlView.Content != null}");
+                DestroyWindow(hwnd);
                 return 0;
             case WM_TIMER:
                 KillTimer(hwnd, 1);
