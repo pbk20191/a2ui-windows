@@ -1,0 +1,78 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-step-counter": {
+        "steps": 8432,
+        "goal": 10000,
+        "progress": 84,
+        "distance": 3.8,
+        "calories": 312
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-step-counter": {
+          "steps": 8432,
+          "goal": 10000,
+          "progress": 84,
+          "distance": 3.8,
+          "calories": 312
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-step-counter": {
+        "steps": 8432,
+        "goal": 10000,
+        "progress": 84,
+        "distance": 3.8,
+        "calories": 312
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-step-counter": {
+          "steps": 8432,
+          "goal": 10000,
+          "progress": 84,
+          "distance": 3.8,
+          "calories": 312
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

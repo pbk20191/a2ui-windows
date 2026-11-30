@@ -1,0 +1,90 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-restaurant-card": {
+        "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&h=150&fit=crop",
+        "name": "The Italian Kitchen",
+        "priceRange": "$$$",
+        "cuisine": "Italian • Pasta • Wine Bar",
+        "rating": "4.8",
+        "reviewCount": "(2,847 reviews)",
+        "distance": "0.8 mi",
+        "deliveryTime": "25-35 min"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-restaurant-card": {
+          "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&h=150&fit=crop",
+          "name": "The Italian Kitchen",
+          "priceRange": "$$$",
+          "cuisine": "Italian • Pasta • Wine Bar",
+          "rating": "4.8",
+          "reviewCount": "(2,847 reviews)",
+          "distance": "0.8 mi",
+          "deliveryTime": "25-35 min"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-restaurant-card": {
+        "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&h=150&fit=crop",
+        "name": "The Italian Kitchen",
+        "priceRange": "$$$",
+        "cuisine": "Italian • Pasta • Wine Bar",
+        "rating": "4.8",
+        "reviewCount": "(2,847 reviews)",
+        "distance": "0.8 mi",
+        "deliveryTime": "25-35 min"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-restaurant-card": {
+          "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=300&h=150&fit=crop",
+          "name": "The Italian Kitchen",
+          "priceRange": "$$$",
+          "cuisine": "Italian • Pasta • Wine Bar",
+          "rating": "4.8",
+          "reviewCount": "(2,847 reviews)",
+          "distance": "0.8 mi",
+          "deliveryTime": "25-35 min"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

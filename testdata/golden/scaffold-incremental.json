@@ -1,0 +1,139 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-incremental/rc_button",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "book_now",
+                "surfaceId": "gallery-incremental",
+                "sourceComponentId": "rc_button",
+                "context": {
+                  "restaurantName": null
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-incremental": {
+        "restaurants": [
+          {
+            "title": "The Golden Fork",
+            "subtitle": "Fine Dining & Spirits",
+            "address": "123 Gastronomy Lane"
+          },
+          {
+            "title": "Ocean's Bounty",
+            "subtitle": "Fresh Daily Seafood",
+            "address": "456 Shoreline Dr"
+          },
+          {
+            "title": "Pizzeria Roma",
+            "subtitle": "Authentic Wood-Fired Pizza",
+            "address": "789 Napoli Way"
+          },
+          {
+            "title": "Spice Route",
+            "subtitle": "Exotic Flavors from the East",
+            "address": "101 Silk Road St"
+          }
+        ]
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      [
+        {
+          "version": "1.0",
+          "error": {
+            "code": "INTEGRITY_ERROR",
+            "surfaceId": "gallery-incremental"
+          }
+        }
+      ],
+      [
+        {
+          "version": "1.0",
+          "error": {
+            "code": "INTEGRITY_ERROR",
+            "surfaceId": "gallery-incremental"
+          }
+        }
+      ],
+      [],
+      [
+        {
+          "version": "1.0",
+          "error": {
+            "code": "INTEGRITY_ERROR",
+            "surfaceId": "gallery-incremental"
+          }
+        }
+      ]
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-incremental": {
+        "restaurants": [
+          {
+            "title": "The Golden Fork",
+            "subtitle": "Fine Dining & Spirits",
+            "address": "123 Gastronomy Lane"
+          },
+          {
+            "title": "Ocean's Bounty",
+            "subtitle": "Fresh Daily Seafood",
+            "address": "456 Shoreline Dr"
+          },
+          {
+            "title": "Pizzeria Roma",
+            "subtitle": "Authentic Wood-Fired Pizza",
+            "address": "789 Napoli Way"
+          },
+          {
+            "title": "Spice Route",
+            "subtitle": "Exotic Flavors from the East",
+            "address": "101 Silk Road St"
+          }
+        ]
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

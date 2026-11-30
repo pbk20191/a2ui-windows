@@ -1,0 +1,78 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-countdown-timer": {
+        "eventName": "Product Launch",
+        "days": "14",
+        "hours": "08",
+        "minutes": "32",
+        "targetDate": "2025-01-15"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-countdown-timer": {
+          "eventName": "Product Launch",
+          "days": "14",
+          "hours": "08",
+          "minutes": "32",
+          "targetDate": "2025-01-15"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-countdown-timer": {
+        "eventName": "Product Launch",
+        "days": "14",
+        "hours": "08",
+        "minutes": "32",
+        "targetDate": "2025-01-15"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-countdown-timer": {
+          "eventName": "Product Launch",
+          "days": "14",
+          "hours": "08",
+          "minutes": "32",
+          "targetDate": "2025-01-15"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

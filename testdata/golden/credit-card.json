@@ -1,0 +1,74 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-credit-card": {
+        "cardType": "VISA",
+        "cardNumber": "•••• •••• •••• 4242",
+        "holderName": "SARAH JOHNSON",
+        "expiryDate": "09/27"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-credit-card": {
+          "cardType": "VISA",
+          "cardNumber": "•••• •••• •••• 4242",
+          "holderName": "SARAH JOHNSON",
+          "expiryDate": "09/27"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-credit-card": {
+        "cardType": "VISA",
+        "cardNumber": "•••• •••• •••• 4242",
+        "holderName": "SARAH JOHNSON",
+        "expiryDate": "09/27"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-credit-card": {
+          "cardType": "VISA",
+          "cardNumber": "•••• •••• •••• 4242",
+          "holderName": "SARAH JOHNSON",
+          "expiryDate": "09/27"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

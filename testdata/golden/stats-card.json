@@ -1,0 +1,78 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-stats-card": {
+        "icon": "payment",
+        "metricName": "Monthly Revenue",
+        "value": 48294,
+        "trendIcon": "arrowForward",
+        "trendPercent": 12.5
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-stats-card": {
+          "icon": "payment",
+          "metricName": "Monthly Revenue",
+          "value": 48294,
+          "trendIcon": "arrowForward",
+          "trendPercent": 12.5
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-stats-card": {
+        "icon": "payment",
+        "metricName": "Monthly Revenue",
+        "value": 48294,
+        "trendIcon": "arrowForward",
+        "trendPercent": 12.5
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-stats-card": {
+          "icon": "payment",
+          "metricName": "Monthly Revenue",
+          "value": 48294,
+          "trendIcon": "arrowForward",
+          "trendPercent": 12.5
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

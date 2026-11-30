@@ -1,0 +1,72 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-formatted-text/input_field",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-formatted-text": {
+        "inputValue": "x"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-formatted-text": {
+          "inputValue": "x"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-formatted-text/input_field",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-formatted-text": {
+        "inputValue": "x"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-formatted-text": {
+          "inputValue": "x"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

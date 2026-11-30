@@ -1,0 +1,70 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-complex-layout/first_name",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "gallery-complex-layout/last_name",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-complex-layout": {
+        "firstName": "x",
+        "lastName": "x"
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-complex-layout/first_name",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "gallery-complex-layout/last_name",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-complex-layout": {
+        "firstName": "x",
+        "lastName": "x"
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

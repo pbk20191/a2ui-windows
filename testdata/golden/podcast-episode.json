@@ -1,0 +1,86 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-podcast-episode": {
+        "artwork": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=100&h=100&fit=crop",
+        "showName": "Tech Talk Daily",
+        "episodeTitle": "The Future of AI in Product Design",
+        "duration": "45 min",
+        "date": "2024-12-15",
+        "description": "How AI is transforming the way we design and build products.",
+        "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-podcast-episode": {
+          "artwork": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=100&h=100&fit=crop",
+          "showName": "Tech Talk Daily",
+          "episodeTitle": "The Future of AI in Product Design",
+          "duration": "45 min",
+          "date": "2024-12-15",
+          "description": "How AI is transforming the way we design and build products.",
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-podcast-episode": {
+        "artwork": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=100&h=100&fit=crop",
+        "showName": "Tech Talk Daily",
+        "episodeTitle": "The Future of AI in Product Design",
+        "duration": "45 min",
+        "date": "2024-12-15",
+        "description": "How AI is transforming the way we design and build products.",
+        "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-podcast-episode": {
+          "artwork": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=100&h=100&fit=crop",
+          "showName": "Tech Talk Daily",
+          "episodeTitle": "The Future of AI in Product Design",
+          "duration": "45 min",
+          "date": "2024-12-15",
+          "description": "How AI is transforming the way we design and build products.",
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

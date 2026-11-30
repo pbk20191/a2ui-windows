@@ -1,0 +1,198 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-music-player/next_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "next",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "next_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-music-player/play_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "playPause",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "play_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-music-player/prev_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "previous",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "prev_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "gallery-music-player/progress",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-music-player": {
+        "albumArt": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "album": "After Hours",
+        "progress": 1,
+        "currentTime": "1:48",
+        "totalTime": "4:22",
+        "playIcon": "pause"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-music-player": {
+          "albumArt": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop",
+          "title": "Blinding Lights",
+          "artist": "The Weeknd",
+          "album": "After Hours",
+          "progress": 1,
+          "currentTime": "1:48",
+          "totalTime": "4:22",
+          "playIcon": "pause"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-music-player/next_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "next",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "next_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-music-player/play_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "playPause",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "play_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-music-player/prev_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "previous",
+                "surfaceId": "gallery-music-player",
+                "sourceComponentId": "prev_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "gallery-music-player/progress",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-music-player": {
+        "albumArt": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "album": "After Hours",
+        "progress": 1,
+        "currentTime": "1:48",
+        "totalTime": "4:22",
+        "playIcon": "pause"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-music-player": {
+          "albumArt": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop",
+          "title": "Blinding Lights",
+          "artist": "The Weeknd",
+          "album": "After Hours",
+          "progress": 1,
+          "currentTime": "1:48",
+          "totalTime": "4:22",
+          "playIcon": "pause"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

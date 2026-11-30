@@ -1,0 +1,184 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-calendar-day/add_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "add",
+                "surfaceId": "gallery-calendar-day",
+                "sourceComponentId": "add_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-calendar-day/discard_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "discard",
+                "surfaceId": "gallery-calendar-day",
+                "sourceComponentId": "discard_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-calendar-day": {
+        "date": "2025-12-28",
+        "events": [
+          {
+            "title": "Lunch",
+            "time": "12:00 - 12:45 PM"
+          },
+          {
+            "title": "Q1 roadmap review",
+            "time": "1:00 - 2:00 PM"
+          },
+          {
+            "title": "Team standup",
+            "time": "3:30 - 4:00 PM"
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-calendar-day": {
+          "date": "2025-12-28",
+          "events": [
+            {
+              "title": "Lunch",
+              "time": "12:00 - 12:45 PM"
+            },
+            {
+              "title": "Q1 roadmap review",
+              "time": "1:00 - 2:00 PM"
+            },
+            {
+              "title": "Team standup",
+              "time": "3:30 - 4:00 PM"
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-calendar-day/add_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "add",
+                "surfaceId": "gallery-calendar-day",
+                "sourceComponentId": "add_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-calendar-day/discard_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "discard",
+                "surfaceId": "gallery-calendar-day",
+                "sourceComponentId": "discard_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-calendar-day": {
+        "date": "2025-12-28",
+        "events": [
+          {
+            "title": "Lunch",
+            "time": "12:00 - 12:45 PM"
+          },
+          {
+            "title": "Q1 roadmap review",
+            "time": "1:00 - 2:00 PM"
+          },
+          {
+            "title": "Team standup",
+            "time": "3:30 - 4:00 PM"
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-calendar-day": {
+          "date": "2025-12-28",
+          "events": [
+            {
+              "title": "Lunch",
+              "time": "12:00 - 12:45 PM"
+            },
+            {
+              "title": "Q1 roadmap review",
+              "time": "1:00 - 2:00 PM"
+            },
+            {
+              "title": "Team standup",
+              "time": "3:30 - 4:00 PM"
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

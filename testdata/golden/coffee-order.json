@@ -1,0 +1,188 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-coffee-order/add_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "add_to_cart",
+                "surfaceId": "gallery-coffee-order",
+                "sourceComponentId": "add_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-coffee-order/purchase_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "purchase",
+                "surfaceId": "gallery-coffee-order",
+                "sourceComponentId": "purchase_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-coffee-order": {
+        "storeName": "Sunrise Coffee",
+        "items": [
+          {
+            "name": "Oat Milk Latte",
+            "size": "Grande, Extra Shot",
+            "price": 6.45
+          },
+          {
+            "name": "Chocolate Croissant",
+            "size": "Warmed",
+            "price": 4.25
+          }
+        ],
+        "subtotal": 10.7,
+        "tax": 0.96,
+        "total": 11.66
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-coffee-order": {
+          "storeName": "Sunrise Coffee",
+          "items": [
+            {
+              "name": "Oat Milk Latte",
+              "size": "Grande, Extra Shot",
+              "price": 6.45
+            },
+            {
+              "name": "Chocolate Croissant",
+              "size": "Warmed",
+              "price": 4.25
+            }
+          ],
+          "subtotal": 10.7,
+          "tax": 0.96,
+          "total": 11.66
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-coffee-order/add_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "add_to_cart",
+                "surfaceId": "gallery-coffee-order",
+                "sourceComponentId": "add_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-coffee-order/purchase_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "purchase",
+                "surfaceId": "gallery-coffee-order",
+                "sourceComponentId": "purchase_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-coffee-order": {
+        "storeName": "Sunrise Coffee",
+        "items": [
+          {
+            "name": "Oat Milk Latte",
+            "size": "Grande, Extra Shot",
+            "price": 6.45
+          },
+          {
+            "name": "Chocolate Croissant",
+            "size": "Warmed",
+            "price": 4.25
+          }
+        ],
+        "subtotal": 10.7,
+        "tax": 0.96,
+        "total": 11.66
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-coffee-order": {
+          "storeName": "Sunrise Coffee",
+          "items": [
+            {
+              "name": "Oat Milk Latte",
+              "size": "Grande, Extra Shot",
+              "price": 6.45
+            },
+            {
+              "name": "Chocolate Croissant",
+              "size": "Warmed",
+              "price": 4.25
+            }
+          ],
+          "subtotal": 10.7,
+          "tax": 0.96,
+          "total": 11.66
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

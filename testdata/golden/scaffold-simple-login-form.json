@@ -1,0 +1,124 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-simple-login-form/password_field",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "activate": "gallery-simple-login-form/submit_button",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "login_submitted",
+                "surfaceId": "gallery-simple-login-form",
+                "sourceComponentId": "submit_button",
+                "context": {
+                  "user": null,
+                  "pass": "x"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "gallery-simple-login-form/username_field",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-simple-login-form": {
+        "password": "x",
+        "username": "x"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-simple-login-form": {
+          "password": "x",
+          "username": "x"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "gallery-simple-login-form/password_field",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "activate": "gallery-simple-login-form/submit_button",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "login_submitted",
+                "surfaceId": "gallery-simple-login-form",
+                "sourceComponentId": "submit_button",
+                "context": {
+                  "user": null,
+                  "pass": "x"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "gallery-simple-login-form/username_field",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "gallery-simple-login-form": {
+        "password": "x",
+        "username": "x"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-simple-login-form": {
+          "password": "x",
+          "username": "x"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

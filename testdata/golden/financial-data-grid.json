@@ -1,0 +1,150 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-financial-grid": {
+        "assets": [
+          {
+            "name": "Bitcoin",
+            "symbol": "BTC",
+            "price": 43500.25,
+            "change": 1.2,
+            "marketCap": 850000000000
+          },
+          {
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "price": 2250.5,
+            "change": -0.5,
+            "marketCap": 270000000000
+          },
+          {
+            "name": "Solana",
+            "symbol": "SOL",
+            "price": 95.8,
+            "change": 5.4,
+            "marketCap": 40000000000
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-financial-grid": {
+          "assets": [
+            {
+              "name": "Bitcoin",
+              "symbol": "BTC",
+              "price": 43500.25,
+              "change": 1.2,
+              "marketCap": 850000000000
+            },
+            {
+              "name": "Ethereum",
+              "symbol": "ETH",
+              "price": 2250.5,
+              "change": -0.5,
+              "marketCap": 270000000000
+            },
+            {
+              "name": "Solana",
+              "symbol": "SOL",
+              "price": 95.8,
+              "change": 5.4,
+              "marketCap": 40000000000
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-financial-grid": {
+        "assets": [
+          {
+            "name": "Bitcoin",
+            "symbol": "BTC",
+            "price": 43500.25,
+            "change": 1.2,
+            "marketCap": 850000000000
+          },
+          {
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "price": 2250.5,
+            "change": -0.5,
+            "marketCap": 270000000000
+          },
+          {
+            "name": "Solana",
+            "symbol": "SOL",
+            "price": 95.8,
+            "change": 5.4,
+            "marketCap": 40000000000
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-financial-grid": {
+          "assets": [
+            {
+              "name": "Bitcoin",
+              "symbol": "BTC",
+              "price": 43500.25,
+              "change": 1.2,
+              "marketCap": 850000000000
+            },
+            {
+              "name": "Ethereum",
+              "symbol": "ETH",
+              "price": 2250.5,
+              "change": -0.5,
+              "marketCap": 270000000000
+            },
+            {
+              "name": "Solana",
+              "symbol": "SOL",
+              "price": 95.8,
+              "change": 5.4,
+              "marketCap": 40000000000
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "controls/count",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "controls/gift",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "activate": "controls/order",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "order",
+                "surfaceId": "controls",
+                "sourceComponentId": "order",
+                "context": {
+                  "size": [
+                    "m"
+                  ],
+                  "toppings": [
+                    "cheese"
+                  ],
+                  "count": "x",
+                  "spice": 1,
+                  "gift": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "controls/size",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "controls/spice",
+        "sent": [],
+        "changes": 0
+      },
+      {
+        "write": "controls/toppings",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "controls": {
+        "size": [
+          "x"
+        ],
+        "toppings": [
+          "x"
+        ],
+        "count": "x",
+        "spice": 1,
+        "gift": true
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "write": "controls/count",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "controls/gift",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "activate": "controls/order",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "order",
+                "surfaceId": "controls",
+                "sourceComponentId": "order",
+                "context": {
+                  "size": [
+                    "m"
+                  ],
+                  "toppings": [
+                    "cheese"
+                  ],
+                  "count": "x",
+                  "spice": 1,
+                  "gift": true
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "write": "controls/size",
+        "sent": [],
+        "changes": 1
+      },
+      {
+        "write": "controls/spice",
+        "sent": [],
+        "changes": 0
+      },
+      {
+        "write": "controls/toppings",
+        "sent": [],
+        "changes": 1
+      }
+    ],
+    "dataModels": {
+      "controls": {
+        "size": [
+          "x"
+        ],
+        "toppings": [
+          "x"
+        ],
+        "count": "x",
+        "spice": 1,
+        "gift": true
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-child-list-template": {
+        "items": [
+          {
+            "name": "Apple",
+            "quantity": 10
+          },
+          {
+            "name": "Banana",
+            "quantity": 5
+          },
+          {
+            "name": "Cherry",
+            "quantity": 20
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-child-list-template": {
+          "items": [
+            {
+              "name": "Apple",
+              "quantity": 10
+            },
+            {
+              "name": "Banana",
+              "quantity": 5
+            },
+            {
+              "name": "Cherry",
+              "quantity": 20
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-child-list-template": {
+        "items": [
+          {
+            "name": "Apple",
+            "quantity": 10
+          },
+          {
+            "name": "Banana",
+            "quantity": 5
+          },
+          {
+            "name": "Cherry",
+            "quantity": 20
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-child-list-template": {
+          "items": [
+            {
+              "name": "Apple",
+              "quantity": 10
+            },
+            {
+              "name": "Banana",
+              "quantity": 5
+            },
+            {
+              "name": "Cherry",
+              "quantity": 20
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

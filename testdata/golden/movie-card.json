@@ -1,0 +1,120 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-movie-card/watch_trailer_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "open_trailer",
+                "surfaceId": "gallery-movie-card",
+                "sourceComponentId": "watch_trailer_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-movie-card": {
+        "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop",
+        "title": "Interstellar",
+        "year": "(2014)",
+        "genre": "Sci-Fi • Adventure • Drama",
+        "rating": "8.7/10",
+        "runtime": "2h 49min",
+        "trailerUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-movie-card": {
+          "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop",
+          "title": "Interstellar",
+          "year": "(2014)",
+          "genre": "Sci-Fi • Adventure • Drama",
+          "rating": "8.7/10",
+          "runtime": "2h 49min",
+          "trailerUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-movie-card/watch_trailer_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "open_trailer",
+                "surfaceId": "gallery-movie-card",
+                "sourceComponentId": "watch_trailer_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-movie-card": {
+        "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop",
+        "title": "Interstellar",
+        "year": "(2014)",
+        "genre": "Sci-Fi • Adventure • Drama",
+        "rating": "8.7/10",
+        "runtime": "2h 49min",
+        "trailerUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-movie-card": {
+          "poster": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop",
+          "title": "Interstellar",
+          "year": "(2014)",
+          "genre": "Sci-Fi • Adventure • Drama",
+          "rating": "8.7/10",
+          "runtime": "2h 49min",
+          "trailerUrl": "https://www.w3schools.com/html/mov_bbb.mp4"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

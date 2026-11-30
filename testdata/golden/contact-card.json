@@ -1,0 +1,148 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-contact-card/call_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "call",
+                "surfaceId": "gallery-contact-card",
+                "sourceComponentId": "call_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-contact-card/message_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "message",
+                "surfaceId": "gallery-contact-card",
+                "sourceComponentId": "message_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-contact-card": {
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "name": "David Park",
+        "title": "Engineering Manager",
+        "phone": "+1 (555) 234-5678",
+        "email": "david.park@company.com",
+        "location": "San Francisco, CA"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-contact-card": {
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+          "name": "David Park",
+          "title": "Engineering Manager",
+          "phone": "+1 (555) 234-5678",
+          "email": "david.park@company.com",
+          "location": "San Francisco, CA"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-contact-card/call_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "call",
+                "surfaceId": "gallery-contact-card",
+                "sourceComponentId": "call_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-contact-card/message_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "message",
+                "surfaceId": "gallery-contact-card",
+                "sourceComponentId": "message_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-contact-card": {
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "name": "David Park",
+        "title": "Engineering Manager",
+        "phone": "+1 (555) 234-5678",
+        "email": "david.park@company.com",
+        "location": "San Francisco, CA"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-contact-card": {
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+          "name": "David Park",
+          "title": "Engineering Manager",
+          "phone": "+1 (555) 234-5678",
+          "email": "david.park@company.com",
+          "location": "San Francisco, CA"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

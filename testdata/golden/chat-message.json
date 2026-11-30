@@ -1,0 +1,118 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-chat-message": {
+        "channelName": "project-updates",
+        "messages": [
+          {
+            "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop",
+            "username": "Mike Chen",
+            "timestamp": "2025-12-15T10:32:00Z",
+            "text": "Just pushed the new API changes. Ready for review."
+          },
+          {
+            "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+            "username": "Sarah Kim",
+            "timestamp": "2025-12-15T10:45:00Z",
+            "text": "Great! I'll take a look after standup."
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-chat-message": {
+          "channelName": "project-updates",
+          "messages": [
+            {
+              "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop",
+              "username": "Mike Chen",
+              "timestamp": "2025-12-15T10:32:00Z",
+              "text": "Just pushed the new API changes. Ready for review."
+            },
+            {
+              "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+              "username": "Sarah Kim",
+              "timestamp": "2025-12-15T10:45:00Z",
+              "text": "Great! I'll take a look after standup."
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-chat-message": {
+        "channelName": "project-updates",
+        "messages": [
+          {
+            "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop",
+            "username": "Mike Chen",
+            "timestamp": "2025-12-15T10:32:00Z",
+            "text": "Just pushed the new API changes. Ready for review."
+          },
+          {
+            "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+            "username": "Sarah Kim",
+            "timestamp": "2025-12-15T10:45:00Z",
+            "text": "Great! I'll take a look after standup."
+          }
+        ]
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-chat-message": {
+          "channelName": "project-updates",
+          "messages": [
+            {
+              "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop",
+              "username": "Mike Chen",
+              "timestamp": "2025-12-15T10:32:00Z",
+              "text": "Just pushed the new API changes. Ready for review."
+            },
+            {
+              "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+              "username": "Sarah Kim",
+              "timestamp": "2025-12-15T10:45:00Z",
+              "text": "Great! I'll take a look after standup."
+            }
+          ]
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

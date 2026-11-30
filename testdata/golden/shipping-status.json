@@ -1,0 +1,138 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-shipping-status": {
+        "trackingNumber": "Tracking: 1Z999AA10123456784",
+        "steps": [
+          {
+            "icon": "check",
+            "label": "Order Placed"
+          },
+          {
+            "icon": "check",
+            "label": "Shipped"
+          },
+          {
+            "icon": "send",
+            "label": "Out for Delivery"
+          },
+          {
+            "icon": "check",
+            "label": "Delivered"
+          }
+        ],
+        "eta": "Estimated delivery: Today by 8 PM"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-shipping-status": {
+          "trackingNumber": "Tracking: 1Z999AA10123456784",
+          "steps": [
+            {
+              "icon": "check",
+              "label": "Order Placed"
+            },
+            {
+              "icon": "check",
+              "label": "Shipped"
+            },
+            {
+              "icon": "send",
+              "label": "Out for Delivery"
+            },
+            {
+              "icon": "check",
+              "label": "Delivered"
+            }
+          ],
+          "eta": "Estimated delivery: Today by 8 PM"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [],
+    "dataModels": {
+      "gallery-shipping-status": {
+        "trackingNumber": "Tracking: 1Z999AA10123456784",
+        "steps": [
+          {
+            "icon": "check",
+            "label": "Order Placed"
+          },
+          {
+            "icon": "check",
+            "label": "Shipped"
+          },
+          {
+            "icon": "send",
+            "label": "Out for Delivery"
+          },
+          {
+            "icon": "check",
+            "label": "Delivered"
+          }
+        ],
+        "eta": "Estimated delivery: Today by 8 PM"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-shipping-status": {
+          "trackingNumber": "Tracking: 1Z999AA10123456784",
+          "steps": [
+            {
+              "icon": "check",
+              "label": "Order Placed"
+            },
+            {
+              "icon": "check",
+              "label": "Shipped"
+            },
+            {
+              "icon": "send",
+              "label": "Out for Delivery"
+            },
+            {
+              "icon": "check",
+              "label": "Delivered"
+            }
+          ],
+          "eta": "Estimated delivery: Today by 8 PM"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-notification-permission/no_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "decline",
+                "surfaceId": "gallery-notification-permission",
+                "sourceComponentId": "no_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-notification-permission/yes_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "accept",
+                "surfaceId": "gallery-notification-permission",
+                "sourceComponentId": "yes_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-notification-permission": {
+        "icon": "check",
+        "title": "Enable notification",
+        "description": "Get alerts for order status changes"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-notification-permission": {
+          "icon": "check",
+          "title": "Enable notification",
+          "description": "Get alerts for order status changes"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-notification-permission/no_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "decline",
+                "surfaceId": "gallery-notification-permission",
+                "sourceComponentId": "no_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-notification-permission/yes_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "accept",
+                "surfaceId": "gallery-notification-permission",
+                "sourceComponentId": "yes_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-notification-permission": {
+        "icon": "check",
+        "title": "Enable notification",
+        "description": "Get alerts for order status changes"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-notification-permission": {
+          "icon": "check",
+          "title": "Enable notification",
+          "description": "Get alerts for order status changes"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

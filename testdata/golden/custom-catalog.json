@@ -1,0 +1,166 @@
+{
+  "normal": {
+    "catalogs": [
+      true
+    ],
+    "messages": [
+      [],
+      [],
+      [],
+      [
+        {
+          "version": "1.0",
+          "error": {
+            "code": "UNALLOWED_PARENT",
+            "surfaceId": "demo",
+            "path": "/components/1"
+          }
+        }
+      ]
+    ],
+    "interactions": [],
+    "dataModels": {
+      "demo": {
+        "level": 64
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "https://example.com/catalogs/demo/v1"
+        ],
+        "inlineCatalogs": [
+          {
+            "catalogId": "https://example.com/catalogs/demo/v1",
+            "components": {
+              "Panel": {
+                "type": "object",
+                "properties": {
+                  "component": {
+                    "const": "Panel"
+                  },
+                  "title": {
+                    "$ref": "common_types.json#/$defs/DynamicString"
+                  },
+                  "children": {
+                    "$ref": "common_types.json#/$defs/ChildList"
+                  }
+                },
+                "required": [
+                  "component",
+                  "children"
+                ]
+              },
+              "Gauge": {
+                "type": "object",
+                "allowedParents": [
+                  "Panel"
+                ],
+                "properties": {
+                  "component": {
+                    "const": "Gauge"
+                  },
+                  "label": {
+                    "$ref": "common_types.json#/$defs/DynamicString"
+                  },
+                  "value": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber"
+                  }
+                },
+                "required": [
+                  "component",
+                  "value"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [
+      true
+    ],
+    "messages": [
+      [],
+      [],
+      [],
+      [
+        {
+          "version": "1.0",
+          "error": {
+            "code": "UNALLOWED_PARENT",
+            "surfaceId": "demo",
+            "path": "/components/1"
+          }
+        }
+      ]
+    ],
+    "interactions": [],
+    "dataModels": {
+      "demo": {
+        "level": 64
+      }
+    },
+    "rendererDataModel": null,
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "https://example.com/catalogs/demo/v1"
+        ],
+        "inlineCatalogs": [
+          {
+            "catalogId": "https://example.com/catalogs/demo/v1",
+            "components": {
+              "Panel": {
+                "type": "object",
+                "properties": {
+                  "component": {
+                    "const": "Panel"
+                  },
+                  "title": {
+                    "$ref": "common_types.json#/$defs/DynamicString"
+                  },
+                  "children": {
+                    "$ref": "common_types.json#/$defs/ChildList"
+                  }
+                },
+                "required": [
+                  "component",
+                  "children"
+                ]
+              },
+              "Gauge": {
+                "type": "object",
+                "allowedParents": [
+                  "Panel"
+                ],
+                "properties": {
+                  "component": {
+                    "const": "Gauge"
+                  },
+                  "label": {
+                    "$ref": "common_types.json#/$defs/DynamicString"
+                  },
+                  "value": {
+                    "$ref": "common_types.json#/$defs/DynamicNumber"
+                  }
+                },
+                "required": [
+                  "component",
+                  "value"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

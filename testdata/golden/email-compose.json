@@ -1,0 +1,152 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-email-compose/discard_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "discard",
+                "surfaceId": "gallery-email-compose",
+                "sourceComponentId": "discard_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-email-compose/send_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "send",
+                "surfaceId": "gallery-email-compose",
+                "sourceComponentId": "send_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-email-compose": {
+        "from": "alex@acme.com",
+        "to": "jordan@acme.com",
+        "subject": "Q4 Revenue Forecast",
+        "greeting": "Hi Jordan,",
+        "body": "Following up on our call. Please review the attached Q4 forecast and let me know if you have questions before the board meeting.",
+        "closing": "Best,",
+        "signature": "Alex"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-email-compose": {
+          "from": "alex@acme.com",
+          "to": "jordan@acme.com",
+          "subject": "Q4 Revenue Forecast",
+          "greeting": "Hi Jordan,",
+          "body": "Following up on our call. Please review the attached Q4 forecast and let me know if you have questions before the board meeting.",
+          "closing": "Best,",
+          "signature": "Alex"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-email-compose/discard_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "discard",
+                "surfaceId": "gallery-email-compose",
+                "sourceComponentId": "discard_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      },
+      {
+        "activate": "gallery-email-compose/send_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "send",
+                "surfaceId": "gallery-email-compose",
+                "sourceComponentId": "send_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-email-compose": {
+        "from": "alex@acme.com",
+        "to": "jordan@acme.com",
+        "subject": "Q4 Revenue Forecast",
+        "greeting": "Hi Jordan,",
+        "body": "Following up on our call. Please review the attached Q4 forecast and let me know if you have questions before the board meeting.",
+        "closing": "Best,",
+        "signature": "Alex"
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-email-compose": {
+          "from": "alex@acme.com",
+          "to": "jordan@acme.com",
+          "subject": "Q4 Revenue Forecast",
+          "greeting": "Hi Jordan,",
+          "body": "Following up on our call. Please review the attached Q4 forecast and let me know if you have questions before the board meeting.",
+          "closing": "Best,",
+          "signature": "Alex"
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}

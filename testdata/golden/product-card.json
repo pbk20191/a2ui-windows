@@ -1,0 +1,116 @@
+{
+  "normal": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-product-card/add_cart_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "addToCart",
+                "surfaceId": "gallery-product-card",
+                "sourceComponentId": "add_cart_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-product-card": {
+        "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop",
+        "name": "Wireless Headphones Pro",
+        "stars": "★★★★★",
+        "reviewCount": 2847,
+        "price": 199.99,
+        "originalPrice": 249.99
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-product-card": {
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop",
+          "name": "Wireless Headphones Pro",
+          "stars": "★★★★★",
+          "reviewCount": 2847,
+          "price": 199.99,
+          "originalPrice": 249.99
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  },
+  "strict": {
+    "catalogs": [],
+    "messages": [
+      [],
+      [],
+      []
+    ],
+    "interactions": [
+      {
+        "activate": "gallery-product-card/add_cart_btn",
+        "effect": {
+          "send": [
+            {
+              "version": "1.0",
+              "action": {
+                "name": "addToCart",
+                "surfaceId": "gallery-product-card",
+                "sourceComponentId": "add_cart_btn",
+                "context": {}
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "dataModels": {
+      "gallery-product-card": {
+        "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop",
+        "name": "Wireless Headphones Pro",
+        "stars": "★★★★★",
+        "reviewCount": 2847,
+        "price": 199.99,
+        "originalPrice": 249.99
+      }
+    },
+    "rendererDataModel": {
+      "version": "1.0",
+      "surfaces": {
+        "gallery-product-card": {
+          "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop",
+          "name": "Wireless Headphones Pro",
+          "stars": "★★★★★",
+          "reviewCount": 2847,
+          "price": 199.99,
+          "originalPrice": 249.99
+        }
+      }
+    },
+    "capabilities": {
+      "1.0": {
+        "supportedCatalogIds": [
+          "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+        ]
+      }
+    },
+    "agentCalls": []
+  }
+}
