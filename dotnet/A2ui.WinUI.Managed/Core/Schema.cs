@@ -205,7 +205,7 @@ public sealed class Catalog
     /// fills in its defaults. Returns the error, or null.</summary>
     public string? CheckArgs(FunctionDef function, JsonNode args)
     {
-        var ctx = new Ctx(new SortedDictionary<string, Catalog>(StringComparer.Ordinal), Id, true);
+        var ctx = new Ctx(new SortedDictionary<string, Catalog>(CodePointOrder.Instance), Id, true);
         var stack = new List<Item> { new(this, function.Args, args, "") };
         var refs = new List<(string, string)>();
         while (stack.Count > 0)

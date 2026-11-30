@@ -527,10 +527,10 @@ internal sealed class RendererState(Renderer renderer)
         }
     }
 
-    public void ModalClosed(string surface)
+    public void ModalClosed(string surface, Microsoft.UI.Xaml.Controls.ContentDialog? which = null)
     {
         if (Views.TryGetValue(surface, out var view))
-            view.ModalClosed();
+            view.ModalClosed(which);
     }
 }
 

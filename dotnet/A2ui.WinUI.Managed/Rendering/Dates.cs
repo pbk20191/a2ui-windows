@@ -66,11 +66,21 @@ internal static class Dates
     };
 
     /// <summary>The date at 12:00 UTC, so every time zone within ±11 h shows the same calendar day.</summary>
+    /// <remarks>Computed from the day number, as dates.rs does, so a day past the month's end rolls
+    /// over (February 31st is March 3rd). Dates outside 0001..9999 (which DateTimeOffset cannot hold)
+    /// are clamped to its range.</remarks>
     public static DateTimeOffset ToDateTime(Date date)
     {
-        var year = (int)Math.Clamp(date.Year, 1, 9999);
-        var day = Math.Min(date.Day, DateTime.DaysInMonth(year, date.Month));
-        return new DateTimeOffset(year, date.Month, day, 12, 0, 0, TimeSpan.Zero);
+        var y = date.Month <= 2 ? date.Year - 1 : date.Year;
+        var era = (long)Math.Floor(y / 400.0);
+        var yoe = y - era * 400;
+        long mp = (date.Month + 9) % 12;
+        var doy = (153 * mp + 2) / 5 + date.Day - 1;
+        var doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        var days = era * 146_097 + doe - 719_468;
+        var min = (DateTimeOffset.MinValue - DateTimeOffset.UnixEpoch).TotalDays;
+        var max = (DateTimeOffset.MaxValue - DateTimeOffset.UnixEpoch).TotalDays - 1;
+        return DateTimeOffset.UnixEpoch.AddDays(Math.Clamp(days, Math.Ceiling(min), Math.Floor(max))).AddHours(12);
     }
 
     /// <summary>Calendar day of a picker value (rounded to the nearest day, matching <see cref="ToDateTime"/>).</summary>

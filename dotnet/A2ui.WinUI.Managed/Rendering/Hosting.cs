@@ -19,6 +19,8 @@ internal static partial class ThreadPreparation
         var queue = DispatcherQueue.GetForCurrentThread();
         if (queue is not null && Application.Current is not null)
             return queue;
+        // A UI thread is normally STA already; RPC_E_CHANGED_MODE just means it was initialized.
+        _ = CoInitializeEx(0, 2 /* COINIT_APARTMENTTHREADED */);
         if (queue is null)
         {
             controller = DispatcherQueueController.CreateOnCurrentThread();
@@ -32,6 +34,9 @@ internal static partial class ThreadPreparation
         }
         return queue;
     }
+
+    [System.Runtime.InteropServices.DllImport("ole32.dll")]
+    static extern int CoInitializeEx(nint reserved, uint coInit);
 
     /// <summary>A minimal application for hosts that have none: XAML type information for the built-in
     /// controls and this library's classes, so XamlReader.Load markup can name them.</summary>

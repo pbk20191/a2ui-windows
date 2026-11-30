@@ -182,7 +182,7 @@ public sealed class AgentCalls(string surfaceId)
                     break;
                 case NodeItem { Node: JsonObject map }:
                 {
-                    var keys = map.Select(p => p.Key).OrderBy(k => k, StringComparer.Ordinal).ToList();
+                    var keys = map.Select(p => p.Key).OrderBy(k => k, CodePointOrder.Instance).ToList();
                     stack.Push("}");
                     for (int i = keys.Count - 1; i >= 0; i--)
                     {

@@ -9,11 +9,13 @@ namespace A2ui.WinUI;
 /// <summary>One A2UI surface: a handle; all calls go to the renderer's UI-thread state.</summary>
 public sealed class Surface
 {
-    readonly Renderer renderer;
+    /// <summary>Held weakly, as the Rust package does: a host that keeps a Surface handle does not
+    /// keep the renderer alive; calls after it is gone fail as on a deleted surface.</summary>
+    readonly WeakReference<Renderer> renderer;
 
     internal Surface(Renderer renderer, string surfaceId)
     {
-        this.renderer = renderer;
+        this.renderer = new WeakReference<Renderer>(renderer);
         SurfaceId = surfaceId;
     }
 
@@ -31,7 +33,7 @@ public sealed class Surface
 
     T WithView<T>(Func<SurfaceViewState, T> f)
     {
-        var view = renderer.Here ? renderer.State?.Views.GetValueOrDefault(SurfaceId) : null;
+        var view = renderer.TryGetTarget(out var r) && r.Here ? r.State?.Views.GetValueOrDefault(SurfaceId) : null;
         if (view is null)
             throw new ObjectDisposedException(nameof(Surface), "surface was deleted");
         return f(view);

@@ -76,7 +76,7 @@ public sealed class Document
 
     public Document(Catalog basic)
     {
-        catalogs = new SortedDictionary<string, Catalog>(StringComparer.Ordinal) { [basic.Id] = basic };
+        catalogs = new SortedDictionary<string, Catalog>(CodePointOrder.Instance) { [basic.Id] = basic };
     }
 
     /// <summary>Adds a catalog for surfaces created from now on; throws <see cref="ArgumentException"/> when refused.</summary>
@@ -130,7 +130,7 @@ public sealed class Document
                     output.Outbound.Add(Error("INTEGRITY_ERROR", $"duplicate component id {dup}", m.SurfaceId));
                     return output;
                 }
-                var surface = new SurfaceState(m.SurfaceId, m.CatalogId, new SortedDictionary<string, Catalog>(catalogs, StringComparer.Ordinal), m.SendDataModel);
+                var surface = new SurfaceState(m.SurfaceId, m.CatalogId, new SortedDictionary<string, Catalog>(catalogs, CodePointOrder.Instance), m.SendDataModel);
                 if (m.Components.Count > 0 && Check(surface, m.Components, Strict) is { } e)
                 {
                     output.Outbound.Add(e);
@@ -422,7 +422,7 @@ public sealed class Document
             var cat = Schema.CatalogOf(c, cats, def, out var err);
             return new TreeNode(c.Kind, err is null ? cat : null, Schema.References(c, cats, def), sent);
         }
-        var tree = new SortedDictionary<string, TreeNode>(StringComparer.Ordinal);
+        var tree = new SortedDictionary<string, TreeNode>(CodePointOrder.Instance);
         foreach (var component in surface.Components.Values)
             tree[component.Id] = Node(component, null);
         for (int i = 0; i < batch.Count; i++)

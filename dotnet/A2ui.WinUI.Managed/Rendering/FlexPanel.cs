@@ -126,12 +126,26 @@ internal sealed partial class FlexPanel : Panel
         return lines;
     }
 
+    /// <summary>The longest whitespace-separated word, in code points; the last of equal length, as
+    /// Rust's <c>max_by_key</c> picks.</summary>
+    internal static string? LongestWordOf(string text)
+    {
+        string? longest = null;
+        int length = -1;
+        foreach (var word in text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var n = word.EnumerateRunes().Count();
+            if (n >= length)
+                (longest, length) = (word, n);
+        }
+        return longest;
+    }
+
     static float? LongestWord(UIElement child)
     {
         if (child is not TextBlock text)
             return null;
-        var word = text.Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
-            .OrderByDescending(w => w.EnumerateRunes().Count()).FirstOrDefault();
+        var word = LongestWordOf(text.Text);
         if (word is null)
             return null;
         var probe = new TextBlock { Text = word };

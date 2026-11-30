@@ -64,7 +64,7 @@ public class GoldenTests
         var interactions = new JsonArray();
         foreach (var surfaceId in document.SurfaceIds.ToList())
         {
-            var ids = document.Surface(surfaceId)!.Components.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList();
+            var ids = document.Surface(surfaceId)!.Components.Keys.OrderBy(k => k, CodePointOrder.Instance).ToList();
             foreach (var id in ids)
             {
                 var component = document.Surface(surfaceId)!.Component(id)!;

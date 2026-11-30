@@ -667,7 +667,7 @@ internal sealed partial class SurfaceViewState
         }
         var affected = nodes.Where(n => n.Value.Deps.Any(dep => Pointer.Overlaps(path, dep)))
             .Select(n => visits.GetValueOrDefault(n.Key)).Where(v => v is not null).Select(v => v!.Clone())
-            .OrderBy(v => v.Key, StringComparer.Ordinal).ToList();
+            .OrderBy(v => v.Key, CodePointOrder.Instance).ToList();
         foreach (var visit in affected)
         {
             if (!Refresh(s, visit, false))
@@ -723,7 +723,7 @@ internal sealed partial class SurfaceViewState
                 if (nodes.TryGetValue(k, out var cn))
                     childElements.Add((cid, cn.Element));
             }
-            var signature = visit.Key + properties + string.Join(",", childElements.Select(c => RuntimeHelpers.GetHashCode(c.Item2)));
+            var signature = visit.Key + properties + string.Join(",", childElements.Select(c => ElementId(c.Item2)));
             if (Fresh(node, "custom", signature))
             {
                 var catalog = Schema.CatalogOf(component, s.Catalogs, s.DefaultCatalog, out var err);
@@ -750,9 +750,16 @@ internal sealed partial class SurfaceViewState
             node.Signature = sig;
         }
         errors.AddRange(errs);
-        node.Deps = reads.Distinct().OrderBy(r => r, StringComparer.Ordinal).ToList();
+        node.Deps = reads.Distinct().OrderBy(r => r, CodePointOrder.Instance).ToList();
         return true;
     }
+
+    static readonly ConditionalWeakTable<UIElement, object> elementIds = new();
+    static long nextElementId;
+
+    /// <summary>A number that identifies an element for as long as it lives (no hash collisions).</summary>
+    static object ElementId(UIElement element) =>
+        elementIds.GetValue(element, _ => Interlocked.Increment(ref nextElementId));
 
     Target TargetOf(Visit visit) => new(renderer, surface, visit.Key, visit.Id, visit.Base, visit.Index);
 
@@ -770,18 +777,21 @@ internal sealed partial class SurfaceViewState
         d.Content = content;
         d.CloseButtonText = "Close";
         var target = TargetOf(visit) with { Key = key };
-        d.Closed += (_, _) => target.Dispatch(st =>
+        // Only this dialog's own closing counts: a dialog hidden because its item was pooled, or
+        // the view closed, may report Closed after another one opened.
+        d.Closed += (sender, _) => target.Dispatch(st =>
         {
-            st.ModalClosed(target.Surface);
+            st.ModalClosed(target.Surface, sender);
             return new();
         });
         _ = d.ShowAsync();
         dialog = (d, contentKey);
     }
 
-    public void ModalClosed()
+    /// <summary>The modal closed; with <paramref name="which"/>, only if it is that dialog.</summary>
+    public void ModalClosed(ContentDialog? which = null)
     {
-        if (dialog is { } d)
+        if (dialog is { } d && (which is null || ReferenceEquals(which, d.Dialog)))
         {
             dialog = null;
             d.Dialog.Content = null;
