@@ -72,10 +72,11 @@ jobs:
           compression-level: 0
 
       # The same app built with the Rust package and with the C# implementation: every mode's
-      # result lines must match (spikes/cs-app/compare.ps1).
+      # result lines must match (spikes/cs-app/compare.ps1). Not --media: it reads the audio
+      # meter of the default output device, and the runners have none.
       - name: Compare the two implementations in an app
         shell: pwsh
-        run: spikes/cs-app/compare.ps1
+        run: spikes/cs-app/compare.ps1 -Skip --media
 
   test-arm64:
     runs-on: windows-11-arm
@@ -107,7 +108,8 @@ jobs:
         run: dotnet test dotnet/A2ui.WinUI.Managed.Tests -nologo
 
       # The same app built with the Rust package and with the C# implementation: every mode's
-      # result lines must match (spikes/cs-app/compare.ps1).
+      # result lines must match (spikes/cs-app/compare.ps1). Not --media: it reads the audio
+      # meter of the default output device, and the runners have none.
       - name: Compare the two implementations in an app
         shell: pwsh
-        run: spikes/cs-app/compare.ps1
+        run: spikes/cs-app/compare.ps1 -Skip --media
