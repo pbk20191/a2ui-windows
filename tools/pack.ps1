@@ -98,3 +98,8 @@ try {
     $zip.Dispose()
 }
 Write-Output "packed $package"
+
+# The C# implementation (same API, no native code), as its own package.
+dotnet pack (Join-Path $root 'dotnet\A2ui.WinUI.Managed\A2ui.WinUI.Managed.csproj') -nologo -v:minimal -c Release -o $out -p:Version=$Version
+if ($LASTEXITCODE) { throw 'dotnet pack A2ui.WinUI.Managed failed' }
+Write-Output "packed $(Join-Path $out "A2ui.WinUI.Managed.$Version.nupkg")"

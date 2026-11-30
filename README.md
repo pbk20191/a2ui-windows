@@ -23,6 +23,8 @@ Status: milestone 1 in progress. Design: [`docs/design.md`](docs/design.md); spi
 | `crates/selfcontained` | Build-script helper: embeds the reg-free WinRT manifest, stages the runtime |
 | `tools/winui-bindgen` | Regenerates the winmds and bindings: `cargo run -p winui-bindgen` (needs Visual Studio's C++ tools and the Windows SDK for midl) |
 | `tools/a2ui-player` | Plays A2UI message files in Win32 windows; prints renderer→agent messages |
+| `dotnet/A2ui.WinUI.Managed` | The same renderer and API in C# (package `A2ui.WinUI.Managed`); its tests in `dotnet/A2ui.WinUI.Managed.Tests` |
+| `tools/golden-dump`, `testdata/golden` | The Rust core's outputs for every example, which the C# tests compare against |
 | `tools/pack.ps1` | Builds the `A2ui.WinUI` NuGet package (x64, ARM64) into `target\nuget` |
 | `packaging/nuget` | The package's nuspec, MSBuild files (C++, C#) and readme |
 | `tools/fetch-winappsdk.ps1` | Downloads the Windows App Runtime package into `.deps\` (about 63 MB of it is deployed) |
@@ -51,9 +53,15 @@ updates.
 
 ## Using the library
 
-.NET apps: NativeAOT apps link the static library; JIT apps can use a2ui compiled to IL instead of
-the DLL (`crates/a2ui-winui-il`, `dotnet/A2ui.WinUI.Interop`). See "Deployment › .NET hosts" in
-`docs/design.md`.
+.NET apps have two packages with the same API (namespace, classes, members); reference one:
+
+- `A2ui.WinUI.Managed` (`dotnet/A2ui.WinUI.Managed`): the renderer in C#, no native code, JIT and
+  NativeAOT, any CPU. `dotnet/A2ui.WinUI.Managed.Tests` checks it against the conformance suites,
+  the spec examples and the Rust core's outputs (`testdata/golden`, `cargo run -p golden-dump`);
+  `spikes\cs-app\compare.ps1` runs the same C# app on both packages and compares the results.
+- `A2ui.WinUI` (this library): NativeAOT apps link the static library; JIT apps use the DLL, or
+  a2ui compiled to IL (`crates/a2ui-winui-il`, `dotnet/A2ui.WinUI.Interop`, experimental). See
+  "Deployment › .NET hosts" in `docs/design.md`.
 
 ```text
 A2ui.WinUI.Renderer        create on the host's UI thread

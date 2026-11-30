@@ -25,7 +25,8 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Root>$(MSBuildThisFileDirectory)..\..\</Root>
-    <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+    <!-- Locally, packages come from local folders only; CI restores from nuget.org. -->
+    <RestoreSources Condition="'$(CI)' != 'true'">$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />

@@ -576,6 +576,10 @@ puts the DLL in the output folder, not in a package layout).
 
 ### .NET hosts
 
+- **The C# implementation** (`dotnet/A2ui.WinUI.Managed`, package `A2ui.WinUI.Managed`) has the
+  same API and behaviour with no native code of a2ui's; it is the simplest choice for a .NET app.
+  See `docs/superpowers/specs/2026-11-30-managed-renderer-design.md`. The points below are about
+  the Rust library in .NET apps.
 - **NativeAOT apps** link the native static library (`a2ui_winui.lib`) into the executable and route
   `A2ui.WinUI.*` activation to `A2uiWinUIGetActivationFactory` (see the README). There is no a2ui
   file to ship.
