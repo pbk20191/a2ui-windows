@@ -1,0 +1,118 @@
+# a2ui compiled to IL (experimental): builds crates/a2ui-winui-il with rustc_codegen_clr on x64 and
+# runs that one assembly in the C# spike (spikes/cs-app-il) on x64 and on ARM64 Windows.
+name: il
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/il.yml
+      - crates/a2ui-winui-il/**
+      - dotnet/A2ui.WinUI.Interop/**
+      - spikes/cs-app-il/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The backend (a fork of rustc_codegen_clr with the Windows .NET target), pinned.
+  BACKEND_REPOSITORY: pbk20191/rustc_codegen_clr
+  BACKEND_REF: 5b0d7615021bf172d60a18f2d715946018a53e7e
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.BACKEND_REPOSITORY }}
+          ref: ${{ env.BACKEND_REF }}
+          path: backend
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Rust (stable, for the native library the package carries)
+        run: |
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend
+
+      - name: Backend (the toolchain pinned in its rust-toolchain.toml)
+        working-directory: backend
+        run: cargo build --release --workspace --locked
+
+      - name: a2ui as IL
+        working-directory: backend
+        shell: pwsh
+        env:
+          CARGO_DOTNET_BACKEND: native
+          DOTNET_VERSION: '10'
+        run: |
+          cargo run --release --locked --manifest-path tools/cargo-dotnet/Cargo.toml -- dotnet build --release --target windows "${{ github.workspace }}\crates\a2ui-winui-il"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $il = "${{ github.workspace }}\crates\a2ui-winui-il\target\x86_64-pc-windows-dotnet\release\a2ui_winui_il.dll"
+          Get-FileHash $il -Algorithm SHA256 | Format-List Hash, Path
+
+      - name: Package (the projection's metadata)
+        shell: pwsh
+        run: tools/pack.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: il
+          path: |
+            crates/a2ui-winui-il/target/x86_64-pc-windows-dotnet/release/a2ui_winui_il.dll
+            crates/a2ui-winui-il/target/x86_64-pc-windows-dotnet/release/a2ui_winui_il.pdb
+            crates/a2ui-winui-il/target/x86_64-pc-windows-dotnet/release/Mycorrhiza.Interop.Helpers.dll
+            target/nuget/A2ui.WinUI.0.1.0-preview.1.nupkg
+
+  run:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: il
+
+      - name: The assembly and the machine
+        shell: pwsh
+        run: |
+          "machine: $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)"
+          Get-FileHash crates/a2ui-winui-il/target/x86_64-pc-windows-dotnet/release/a2ui_winui_il.dll -Algorithm SHA256 | Format-List Hash
+
+      - name: Build the app
+        run: dotnet build spikes/cs-app-il/CsAppIl.csproj -nologo -v:minimal -c Debug
+
+      - name: Run (the IL renderer only)
+        shell: pwsh
+        run: |
+          Remove-Item target/cs-app-il/A2ui.WinUI.dll -ErrorAction SilentlyContinue
+          Get-ChildItem target/cs-app-il/CsAppIl.dll, target/cs-app-il/a2ui_winui_il.dll | Format-Table Name, Length
+          spikes/cs-app-il/run-modes.ps1 -Out il-lines.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: il-lines-${{ matrix.runner }}
+          path: il-lines.txt
+          if-no-files-found: ignore

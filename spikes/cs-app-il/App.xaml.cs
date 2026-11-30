@@ -79,6 +79,9 @@ namespace CsApp
                 return;
             }
             foreach (var message in LoadMessages()) renderer.ProcessMessage(message);
+            // The default run's result line, once the messages applied: what the window shows.
+            _ = Task.Delay(1500).ContinueWith(_ => window.DispatcherQueue.TryEnqueue(() =>
+                Trace($"default: surfaces shown {surfaces.Children.Count}; last message {(status.Text.Length > 60 ? status.Text[..60] : status.Text)}")));
         }
 
         private static string Surface(string id) =>
