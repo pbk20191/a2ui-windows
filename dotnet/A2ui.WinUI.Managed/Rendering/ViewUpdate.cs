@@ -804,9 +804,13 @@ internal sealed partial class SurfaceViewState
         };
         if (player is null)
             return;
-        // Paused only: clearing the element's Source here makes the runtime fail later, when the
-        // collector releases the detached player (0xC000027B in CoreMessagingXP). A reused element
-        // gets its new source from Update (its "media" entry is forgotten when it is pooled).
+        // Paused only, Source left as it is. Clearing the Source of a MediaPlayerElement that is out
+        // of the tree schedules teardown work on the UI thread; when the element's last reference
+        // goes before that work runs (here: the collector releasing a discarded node), the work
+        // faults and the process fails fast (0xC000027B in CoreMessagingXP). Reproduced without
+        // a2ui: clear the Source of an unloaded player and release it at once; waiting a few
+        // seconds before the release avoids it. A reused element gets its new source from Update
+        // (its "media" entry is forgotten when it is pooled).
         try { player.MediaPlayer?.Pause(); } catch (Exception) { }
     }
 
