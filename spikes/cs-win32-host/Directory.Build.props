@@ -1,0 +1,9 @@
+<Project>
+  <!-- Imported before the SDK: the managed build (A2uiImpl=managed) keeps its intermediate files
+       apart, and neither build compiles the other's generated sources. -->
+  <PropertyGroup>
+    <A2uiImpl Condition="'$(A2uiImpl)' == ''">native</A2uiImpl>
+    <BaseIntermediateOutputPath Condition="'$(A2uiImpl)' == 'managed'">obj-managed\</BaseIntermediateOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;obj-managed/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

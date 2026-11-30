@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Spike: a plain Win32 C# program, with no XAML Application of its own, that shows a surface in
+    its window through Surface.AttachToWindow and pumps messages with Host.PreTranslateMessage.
+    Built against the Rust package (default) or the C# implementation (A2uiImpl=managed).
+    Run: CsWin32Host.exe messages.json [smoke flag]; with the smoke flag it prints one line and exits.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Root>$(MSBuildThisFileDirectory)..\..\</Root>
+    <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+    <OutputPath Condition="'$(A2uiImpl)' == 'native'">$(Root)target\cs-win32-host\</OutputPath>
+    <OutputPath Condition="'$(A2uiImpl)' == 'managed'">$(Root)target\cs-win32-host-managed\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(A2uiImpl)' == 'native'">
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
+    <PackageReference Include="A2ui.WinUI" Version="0.1.0-preview.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(A2uiImpl)' == 'managed'">
+    <ProjectReference Include="$(Root)dotnet\A2ui.WinUI.Managed\A2ui.WinUI.Managed.csproj" />
+  </ItemGroup>
+</Project>
