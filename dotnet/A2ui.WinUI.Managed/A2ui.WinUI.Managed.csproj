@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A2ui.WinUI in C#: the same public API (namespace A2ui.WinUI, the classes of
+    crates/a2ui-winui/idl/A2ui.WinUI.idl) and behaviour as the Rust implementation, with no native
+    code. Core/ ports crates/a2ui-core and has no WinUI dependency; Rendering/ ports
+    crates/a2ui-winui. See docs/superpowers/specs/2026-11-30-managed-renderer-design.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>A2ui.WinUI</RootNamespace>
+    <AssemblyName>A2ui.WinUI.Managed</AssemblyName>
+    <PackageId>A2ui.WinUI.Managed</PackageId>
+    <Description>A2UI v1.0 renderer for WinUI 3, in C#. The same API as the A2ui.WinUI package; reference one of the two.</Description>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <UseWinUI>true</UseWinUI>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Root>$(MSBuildThisFileDirectory)..\..\</Root>
+    <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <InternalsVisibleTo Include="A2ui.WinUI.Managed.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(Root)spec\a2ui-1.0\basic_catalog.json" LogicalName="A2ui.basic_catalog.json" />
+    <EmbeddedResource Include="$(Root)spec\a2ui-1.0\common_types.json" LogicalName="A2ui.common_types.json" />
+  </ItemGroup>
+</Project>

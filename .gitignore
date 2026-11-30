@@ -1,2 +1,6 @@
 /target
 /.deps
+# .NET build output
+bin/
+obj/
+obj-managed/
