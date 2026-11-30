@@ -223,9 +223,9 @@ public class CoreTests
     public void Markdown_blocks_of_the_spec_example()
     {
         var blocks = Markdown.Parse("# Heading 1\n\nThis is **bold** text and *italic* text.\n\n- List item 1\n- List item 2\n\n[Link to Google](https://google.com)");
-        Assert.Equal([MdBlockKind.Heading, MdBlockKind.Paragraph, MdBlockKind.Bullet, MdBlockKind.Bullet, MdBlockKind.Paragraph], blocks.Select(b => b.Kind));
+        Assert.Equal(new[] { MdBlockKind.Heading, MdBlockKind.Paragraph, MdBlockKind.Bullet, MdBlockKind.Bullet, MdBlockKind.Paragraph }, blocks.Select(b => b.Kind));
         Assert.Equal(1, blocks[0].Level);
-        Assert.Equal([("This is ", false, false), ("bold", true, false), (" text and ", false, false), ("italic", false, true), (" text.", false, false)],
+        Assert.Equal(new[] { ("This is ", false, false), ("bold", true, false), (" text and ", false, false), ("italic", false, true), (" text.", false, false) },
             blocks[1].Spans.Select(s => (s.Text, s.Bold, s.Italic)));
         Assert.Equal("Link to Google", Markdown.TextOf(blocks[4]));
         Assert.False(Markdown.IsPlain(blocks));

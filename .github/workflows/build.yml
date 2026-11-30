@@ -1,6 +1,7 @@
 # Tests, builds the library for x64 and ARM64 and the C# implementation, and uploads them (zip and
 # NuGet packages) as workflow artifacts. Nothing is published (no NuGet push, no release).
-# test-arm64 runs the same tests on an ARM64 Windows runner.
+# test-arm64 runs the same tests on an ARM64 Windows runner. Both jobs end by comparing the Rust
+# package and the C# implementation in a real app.
 name: build
 
 on:
@@ -17,14 +18,14 @@ jobs:
   build:
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Rust
         run: |
           rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
           rustup default stable
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -52,35 +53,41 @@ jobs:
         shell: pwsh
         run: tools/dist.ps1 -Version ${{ steps.version.outputs.value }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: a2ui-winui-${{ steps.version.outputs.value }}
           path: target/dist/a2ui-winui-${{ steps.version.outputs.value }}.zip
           compression-level: 0
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: A2ui.WinUI.${{ steps.version.outputs.value }}.nupkg
           path: target/nuget/A2ui.WinUI.${{ steps.version.outputs.value }}.nupkg
           compression-level: 0
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: A2ui.WinUI.Managed.${{ steps.version.outputs.value }}.nupkg
           path: target/nuget/A2ui.WinUI.Managed.${{ steps.version.outputs.value }}.nupkg
           compression-level: 0
 
+      # The same app built with the Rust package and with the C# implementation: every mode's
+      # result lines must match (spikes/cs-app/compare.ps1).
+      - name: Compare the two implementations in an app
+        shell: pwsh
+        run: spikes/cs-app/compare.ps1
+
   test-arm64:
     runs-on: windows-11-arm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Rust
         run: |
-          rustup toolchain install stable --profile minimal
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
           rustup default stable
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -98,3 +105,9 @@ jobs:
 
       - name: Test the C# implementation
         run: dotnet test dotnet/A2ui.WinUI.Managed.Tests -nologo
+
+      # The same app built with the Rust package and with the C# implementation: every mode's
+      # result lines must match (spikes/cs-app/compare.ps1).
+      - name: Compare the two implementations in an app
+        shell: pwsh
+        run: spikes/cs-app/compare.ps1

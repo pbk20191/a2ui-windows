@@ -14,9 +14,9 @@ namespace CsApp
     // holds the elements strongly? The cycle: renderer → (tracker handle) root → host control →
     // its Click handler → a "page" object → its renderer field → renderer. A native strong
     // reference (what the renderer's Rust state holds today) is emulated with Marshal.AddRef.
-    internal static class TrackerExperiment
+    internal static partial class TrackerExperiment
     {
-        private sealed class Probe : Button { }
+        private sealed partial class Probe : Button { }
 
         private sealed class Page
         {
@@ -82,7 +82,7 @@ namespace CsApp
             {
                 var rendererPtr = WinRT.MarshalInspectable<object>.FromManaged(renderer);
                 var iid = IID_ITrackerOwner;
-                Marshal.ThrowExceptionForHR(Marshal.QueryInterface(rendererPtr, ref iid, out var owner));
+                Marshal.ThrowExceptionForHR(Marshal.QueryInterface(rendererPtr, in iid, out var owner));
                 var vtable = *(IntPtr**)owner;
                 IntPtr handle;
                 Marshal.ThrowExceptionForHR(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)vtable[3])(owner, &handle));

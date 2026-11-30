@@ -12,7 +12,7 @@ if not defined CARGO_DOTNET_BACKEND set CARGO_DOTNET_BACKEND=native
 "%CARGO_DOTNET%" build --release --target windows "%ROOT%\crates\a2ui-winui-il" -- --offline || exit /b 1
 pwsh -NoProfile -File "%ROOT%\tools\pack.ps1" || exit /b 1
 if defined NUGET_PACKAGES if exist "%NUGET_PACKAGES%\a2ui.winui" rmdir /s /q "%NUGET_PACKAGES%\a2ui.winui"
-dotnet build "%~dp0CsAppIl.csproj" -nologo -v:minimal -c Debug -p:Platform=x64 --force || exit /b 1
+dotnet build "%~dp0CsAppIl.csproj" -nologo -v:minimal -c Debug --force || exit /b 1
 if exist "%ROOT%\target\cs-app-il\A2ui.WinUI.dll" del "%ROOT%\target\cs-app-il\A2ui.WinUI.dll"
 echo built %ROOT%\target\cs-app-il\CsAppIl.exe
 exit /b 0

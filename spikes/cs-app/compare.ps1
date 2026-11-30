@@ -8,13 +8,13 @@
   diffs their [app] result lines. --tracker-experiment probes the Rust renderer's own tracker
   interface and runs for the Rust build only; --bench timings are printed, not compared.
 #>
-param([switch]$NoBuild, [int]$Timeout = 150)
+param([switch]$NoBuild, [int]$Timeout = 150, [string[]]$Skip = @())
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 if (-not $NoBuild) {
     & cmd /c (Join-Path $PSScriptRoot 'build.cmd')
     if ($LASTEXITCODE) { throw 'native build failed' }
-    dotnet build (Join-Path $PSScriptRoot 'CsApp.csproj') -nologo -v:minimal -c Debug -p:Platform=x64 -p:A2uiImpl=managed
+    dotnet build (Join-Path $PSScriptRoot 'CsApp.csproj') -nologo -v:minimal -c Debug -p:A2uiImpl=managed
     if ($LASTEXITCODE) { throw 'managed build failed' }
 }
 function Invoke-Mode([string]$exe, [string[]]$arguments) {
@@ -39,6 +39,7 @@ $examples = Join-Path $root 'spec\a2ui-1.0\examples'
 $login = Join-Path $examples 'login-form.json'
 $failed = 0
 foreach ($mode in @(@('--gc'), @('--media'), @('--threads'), @('--host-api'), @($login), @('--examples', $examples))) {
+    if ($Skip -contains $mode[0]) { Write-Output "== $($mode[0]): skipped"; continue }
     $a = Invoke-Mode $native $mode
     $b = Invoke-Mode $managed $mode
     $diff = Compare-Object $a $b

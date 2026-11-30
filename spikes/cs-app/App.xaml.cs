@@ -232,7 +232,7 @@ namespace CsApp
             }
         }
 
-        private sealed class Probe : Button { }
+        private sealed partial class Probe : Button { }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static void MakeCustomControls(List<WeakReference> controls, bool handler)

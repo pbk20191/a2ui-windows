@@ -9,6 +9,6 @@ set ROOT=%~dp0..\..
 pwsh -NoProfile -File "%ROOT%\tools\pack.ps1" || exit /b 1
 rem The package keeps its version while it changes: drop the extracted copy so restore takes the new one.
 if defined NUGET_PACKAGES if exist "%NUGET_PACKAGES%\a2ui.winui" rmdir /s /q "%NUGET_PACKAGES%\a2ui.winui"
-dotnet build "%~dp0CsApp.csproj" -nologo -v:minimal -c Debug -p:Platform=x64 --force || exit /b 1
+dotnet build "%~dp0CsApp.csproj" -nologo -v:minimal -c Debug --force || exit /b 1
 echo built %ROOT%\target\cs-app\CsApp.exe
 exit /b 0

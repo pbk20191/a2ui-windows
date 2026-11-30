@@ -19,11 +19,11 @@ public class RenderingTests
 
     [Fact]
     public void Overflow_shrinks_the_widest_child_first() =>
-        Assert.Equal([100f, 190f], FlexPanel.Allocate(Row("start", (null, true), (null, true)), [100, 300], [], 300).Select(v => MathF.Round(v)));
+        Assert.Equal(new[] { 100f, 190f }, FlexPanel.Allocate(Row("start", (null, true), (null, true)), [100, 300], [], 300).Select(v => MathF.Round(v)));
 
     [Fact]
     public void Shrinking_stops_at_the_longest_word() =>
-        Assert.Equal([90f, 90f], FlexPanel.Allocate(Row("start", (null, true), (null, true)), [90, 110], [90, 50], 190).Select(v => MathF.Round(v)));
+        Assert.Equal(new[] { 90f, 90f }, FlexPanel.Allocate(Row("start", (null, true), (null, true)), [90, 110], [90, 50], 190).Select(v => MathF.Round(v)));
 
     [Fact]
     public void Weights_share_the_free_space() =>

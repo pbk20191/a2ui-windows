@@ -14,8 +14,11 @@
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>CsApp</RootNamespace>
-    <Platforms>x64</Platforms>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- The machine's own architecture (x64 or ARM64). -->
+    <HostArch>$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant())</HostArch>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">$(HostArch)</Platform>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$(HostArch)</RuntimeIdentifier>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <UseWinUI>true</UseWinUI>
@@ -23,7 +26,9 @@
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <Root>$(MSBuildThisFileDirectory)..\..\</Root>
-    <RestoreSources>$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+    <!-- Locally, packages come from local folders only; CI adds nuget.org to the packed library. -->
+    <RestoreSources Condition="'$(CI)' != 'true'">$(Root)target\nuget;$(Root).deps\nupkg;$(NUGET_PACKAGES)</RestoreSources>
+    <RestoreSources Condition="'$(CI)' == 'true'">$(Root)target\nuget;https://api.nuget.org/v3/index.json</RestoreSources>
     <OutputPath Condition="'$(A2uiImpl)' == 'native'">$(Root)target\cs-app\</OutputPath>
     <OutputPath Condition="'$(A2uiImpl)' == 'managed'">$(Root)target\cs-app-managed\</OutputPath>
     <DefineConstants Condition="'$(A2uiImpl)' == 'managed'">$(DefineConstants);A2UI_MANAGED</DefineConstants>

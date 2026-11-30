@@ -24,7 +24,7 @@ public class MinorParityTests
     public void Canonical_keys_sort_by_code_point()
     {
         var canonical = AgentCalls.Canonical(Json.Object((Emoji, Json.Int(1)), (Private, Json.Int(2))));
-        Assert.Equal([Private, Emoji], ((JsonObject)Json.Parse(canonical)!).Select(p => p.Key));
+        Assert.Equal(new[] { Private, Emoji }, ((JsonObject)Json.Parse(canonical)!).Select(p => p.Key));
     }
 
     [Fact]
